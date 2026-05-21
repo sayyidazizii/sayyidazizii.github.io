@@ -184,10 +184,15 @@ body.dark .social-btn::before { opacity: .8; }
 }
 
 /* ── ANIME ── */
-.anime-asset { position: absolute; width: 120px; opacity: 0.85; animation: animeFloat 7s ease-in-out infinite; pointer-events: none; }
-.anime-left   { left: -20px; top: 55%; }
-.anime-right  { right: -30px; top: 40%; animation-delay: 2s; }
-.anime-bottom { left: 6%; top: 80%; width: 90px; animation-delay: 4s; }
+.anime-asset { position: absolute; width: 80px; opacity: 0.95; animation: animeFloat 10s ease-in-out infinite; pointer-events: none; z-index: 10; }
+.anime-left   { left: -10px; top: 55%; width: 50px; }
+.anime-right  { right: -20px; top: 40%; animation-delay: 2s; width: 60px; }
+.anime-bottom { left: 8%; top: 85%; width: 50px; animation-delay: 4s; opacity: 0.45; }
+
+.anime-gojo   { right: 2%; top: 15%; animation-delay: 1s; width: 90px; opacity: 1; }
+.anime-yuji   { left: 2%; top: 25%; animation-delay: 3s; opacity: 1; }
+.anime-yuta   { right: 4%; top: 65%; animation-delay: 5s; }
+
 @keyframes animeFloat {
   0%,100% { transform: translateY(0); }
   50%     { transform: translateY(-18px); }
@@ -219,6 +224,9 @@ body.dark .social-btn::before { opacity: .8; }
 /* ═══════════════════════════════════════
    FLOATING SPOTIFY FAB
 ═══════════════════════════════════════ */
+.spotify-fab, .spotify-overlay, .spotify-modal {
+  display: none !important; /* Hidden */
+}
 .spotify-fab {
   position: fixed;
   bottom: 220px;
@@ -467,7 +475,14 @@ body.dark #scrollTopBtn img { filter: drop-shadow(0 6px 14px rgba(255,255,255,.1
   aside   { display: none; }
 }
 @media (max-width: 768px) {
-  .anime-asset   { width: 70px; opacity: 0.35; }
+  .anime-asset   { width: 50px !important; opacity: 0.8 !important; }
+  .anime-gojo, .anime-yuji, .anime-luffy { opacity: 1 !important; }
+  
+  /* Centering Naruto & Boruto on mobile */
+  .anime-left    { left: 10%; top: 50%; }
+  .anime-right   { right: 10%; top: 45%; }
+  .anime-bottom  { left: 4% !important; transform: none !important; top: 85%; }
+
   .project-grid  { grid-template-columns: 1fr; gap: 20px; }
   .project-card  { padding: 14px; }
   .project-img   { height: 160px; }
