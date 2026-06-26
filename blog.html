@@ -113,6 +113,49 @@
                 behavior: "smooth"
             });
         });
+
+        // Inter-page loading on nav links
+        document.querySelectorAll("a[href]").forEach(a => {
+            const href = a.getAttribute("href");
+            if (!href.startsWith("#") && !href.startsWith("http") && !href.startsWith("mailto")) {
+                a.addEventListener("click", e => {
+                    e.preventDefault();
+                    document.getElementById("loader").classList.remove("hide");
+                    setTimeout(() => window.location.href = href, 600);
+                });
+            }
+        });
+    </script>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="hide">
+        <img src="assets/asta.gif" alt="Loading..." />
+    </div>
+    <style>
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0d0d0d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s ease;
+        }
+        #loader img { width: 180px; border-radius: 12px; }
+        #loader.hide { opacity: 0; pointer-events: none; }
+
+        /* Navbar mobile dark */
+        @media (max-width: 768px) {
+            header { background: rgba(15, 18, 32, 0.95) !important; }
+            .nav a { color: #e5e7eb; }
+            .brand a { color: var(--primary); }
+        }
+    </style>
+    <script>
+        window.addEventListener("load", () => {
+            setTimeout(() => document.getElementById("loader").classList.add("hide"), 300);
+        });
     </script>
   </body>
 </html>

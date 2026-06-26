@@ -185,12 +185,8 @@ body.dark .social-btn::before { opacity: .8; }
 
 /* ── ANIME ── */
 .anime-asset { position: absolute; width: 80px; opacity: 0.95; animation: animeFloat 10s ease-in-out infinite; pointer-events: none; z-index: 10; }
-.anime-left   { left: -10px; top: 55%; width: 50px; }
-.anime-right  { right: -20px; top: 40%; animation-delay: 2s; width: 60px; }
-.anime-bottom { left: 8%; top: 85%; width: 50px; animation-delay: 4s; opacity: 0.45; }
-
-.anime-gojo   { right: 2%; top: 15%; animation-delay: 1s; width: 90px; opacity: 1; }
-.anime-yuji   { left: 2%; top: 25%; animation-delay: 3s; opacity: 1; }
+.anime-left   { right: 2%; top: 40%; animation-delay: 1s; width: 90px; opacity: 1; }
+.anime-yuji   { left: 2%; top: 50%; animation-delay: 3s; opacity: 1; }
 .anime-yuta   { right: 4%; top: 65%; animation-delay: 5s; }
 
 @keyframes animeFloat {
@@ -476,11 +472,9 @@ body.dark #scrollTopBtn img { filter: drop-shadow(0 6px 14px rgba(255,255,255,.1
 }
 @media (max-width: 768px) {
   .anime-asset   { width: 50px !important; opacity: 0.8 !important; }
-  .anime-gojo, .anime-yuji, .anime-luffy { opacity: 1 !important; }
+  .anime-left, .anime-yuji, .anime-luffy { opacity: 1 !important; }
   
-  /* Centering Naruto & Boruto on mobile */
-  .anime-left    { left: 10%; top: 50%; }
-  .anime-right   { right: 10%; top: 45%; }
+  .anime-left    { right: 2%; top: 15%; }
   .anime-bottom  { left: 4% !important; transform: none !important; top: 85%; }
 
   .project-grid  { grid-template-columns: 1fr; gap: 20px; }

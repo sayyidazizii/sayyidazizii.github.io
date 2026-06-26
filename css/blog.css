@@ -41,6 +41,7 @@ header{
   border-bottom:1px solid var(--border);
   z-index:9;
 }
+body.dark header { background: rgba(15, 18, 32, 0.7); }
 .header-inner{
   max-width:1100px;
   margin:auto;
