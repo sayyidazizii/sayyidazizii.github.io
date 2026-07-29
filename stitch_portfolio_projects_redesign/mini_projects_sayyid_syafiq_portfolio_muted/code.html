@@ -1,0 +1,296 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Projects | Sayyid Syafiq</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.css" rel="stylesheet">
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#cbc4d0",
+                        "on-secondary": "#322e3f",
+                        "background": "#131313",
+                        "secondary": "#cbc3d9",
+                        "primary-container": "#9b87c4",
+                        "outline-variant": "#49454f",
+                        "on-secondary-container": "#b9b2c7",
+                        "tertiary-container": "#948f9a",
+                        "secondary-container": "#494456",
+                        "on-tertiary-fixed": "#1d1a23",
+                        "on-tertiary-container": "#2c2932",
+                        "on-primary-fixed-variant": "#4f3d74",
+                        "inverse-surface": "#e5e2e1",
+                        "primary-fixed-dim": "#d2bcfd",
+                        "surface": "#131313",
+                        "on-secondary-fixed": "#1d1929",
+                        "inverse-primary": "#67558e",
+                        "primary": "#d2bcfd",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#e7e0ec",
+                        "on-surface": "#e5e2e1",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#cac4d0",
+                        "surface-tint": "#d2bcfd",
+                        "on-secondary-fixed-variant": "#494456",
+                        "on-primary-container": "#311f55",
+                        "on-tertiary": "#322f38",
+                        "secondary-fixed-dim": "#cbc3d9",
+                        "surface-bright": "#3a3939",
+                        "tertiary": "#cac4d0",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary-fixed": "#e7dff6",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "outline": "#948e9a",
+                        "on-primary": "#38265c",
+                        "surface-container-highest": "#353534",
+                        "inverse-on-surface": "#313030",
+                        "on-background": "#e5e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed": "#220f46",
+                        "surface-container": "#201f1f",
+                        "primary-fixed": "#eaddff",
+                        "on-tertiary-fixed-variant": "#49454f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "margin-desktop": "48px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+            -webkit-font-smoothing: antialiased;
+        }
+        .project-card {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2D2A33;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="custom-scrollbar overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full bg-background/80 backdrop-blur-md dark:bg-background/80 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-stack-md max-w-container-max mx-auto relative"><span class="font-headline-md text-headline-md font-semibold text-on-surface dark:text-on-surface">Sayyid Syafiq</span><div class="hidden md:flex gap-gutter items-center absolute left-1/2 -translate-x-1/2"><a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Home</a><a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Experience</a><a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Projects</a><a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Stack</a><a class="text-on-surface-variant hover:text-primary transition-colors duration-200 font-body-md text-body-md" href="#">Contact</a></div><button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Resume</button></div>
+</nav>
+<main class="mt-24 min-h-screen px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+<!-- Header Section -->
+<header class="mb-stack-lg">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Portfolio</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-4 font-bold">Selected Works</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                A collection of digital products and visual experiments focused on performance, accessibility, and minimal aesthetics.
+            </p>
+</header>
+<!-- Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Project Card: GerakVita -->
+<div class="project-card bg-surface-container-lowest rounded-xl overflow-hidden group">
+<div class="aspect-video relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A clean and modern fitness tracking application interface shown on a mobile screen. The UI features soft lavender accents (#9B87C4) on a deep charcoal background (#131313). Minimalist graphs and data visualizations indicate health metrics with high-end editorial clarity. The mood is professional and focused on wellness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0DTvbYWycgMvPX_67eJNFVjSMFHHh3MtHLYVfZICdobX586TafGv6Vc3G7mMXgQWomNbEhbla_FUnjMUG8jSDqmlRlicMAnLXpO0eJlZxjDAG8HiuIw6wwLZrtceuzJ--fOVsEsPjxUeWaDL05SPSheCrKWfOpQmNToSeIRWL7mlo39qlbvDp5Qnc6_Y2r6yXxR2cCKl8FXSYClnaYcO0BEr5gOO7O90pfp2GNYzIkM-AC0Lsu_Kslw">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-40 group-hover:opacity-20 transition-opacity"></div>
+</div>
+<div class="p-stack-md flex flex-col h-64 justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">GerakVita</h3>
+<span class="text-label-sm px-2 py-1 bg-secondary-container text-on-secondary-container rounded font-label-md">Web App</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Fitness tracking for deep-work athletes. Minimalist metrics and distraction-free logging.</p>
+</div>
+<a class="flex items-center gap-2 text-primary font-label-md text-label-md hover:gap-4 transition-all w-fit" href="https://gerakvita.vercel.app" target="_blank">
+                        Lihat Project <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Project Card: Dwita Binatu -->
+<div class="project-card bg-surface-container-lowest rounded-xl overflow-hidden group">
+<div class="aspect-video relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A sophisticated landing page design for a premium laundry service called Dwita Binatu. The visual style utilizes tonal layering of dark grays and blacks with a single muted lavender accent. Clean typography and high-quality minimalist imagery of fabrics are used. The atmosphere is calm, stabilizing, and evokes a sense of high-end care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq7BILvSB7NaJ152MKPD8bEdydldKpu0cEP_ZqbyYofMjCALMrLRhe4GdXNVOMayrxJv1p7EL11JoBAaer-uAvxc6NAb5n43N8Vi8LqtIaZns4OeYkKYQfxYyI9puiJEw8DvXt2wD26BUsrr5huXkrNXApZ6Cu3DHMAlfx_uvERJ5S80rLDbhaXFljqlXK-VIzdYohUV56woGgaQSPBTow_f_w1JxJ1w2pig-fRU5dzqtr8oz05U4iYw">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-40 group-hover:opacity-20 transition-opacity"></div>
+</div>
+<div class="p-stack-md flex flex-col h-64 justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Dwita Binatu</h3>
+<span class="text-label-sm px-2 py-1 bg-secondary-container text-on-secondary-container rounded font-label-md">Landing Page</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Premium laundry service digital presence with an emphasis on cleanliness and trust.</p>
+</div>
+<a class="flex items-center gap-2 text-primary font-label-md text-label-md hover:gap-4 transition-all w-fit" href="#">
+                        Lihat Project <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Project Card: IDXPulse -->
+<div class="project-card bg-surface-container-lowest rounded-xl overflow-hidden group">
+<div class="aspect-video relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A high-performance real-time stock monitoring dashboard named IDXPulse. The layout features dense but clear data grids and line charts using a monochromatic dark palette with subtle lavender highlights for active status. The design is optimized for deep work and professional composure, avoiding bright neon distractions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb4vgzFFaDgE6AVD6Hg6A4I-8PEgO3eER2F8Qe0tne20vOMIqxcsZD2Tip1B1EHz3AXj1T1NOZyhzGKA5F6UXP1KgviKEFHNuPbVKvzZ6mIrIGp0uKIwlWO0vqmiGHdR12a1T1XsTxWSc2tGuKa6WN0ZijORAMYnwIs1KifjQSiei0XM1l4-djsz0itWxzv3ZWTTOBuoDeeG5pThWfuTaQZgdbKJ7TV5J0pKC15F18M-ulhgp6DmZ52g">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-40 group-hover:opacity-20 transition-opacity"></div>
+</div>
+<div class="p-stack-md flex flex-col h-64 justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">IDXPulse</h3>
+<span class="text-label-sm px-2 py-1 bg-secondary-container text-on-secondary-container rounded font-label-md">Analytics</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time stock data monitoring with low-latency visualization for serious traders.</p>
+</div>
+<a class="flex items-center gap-2 text-primary font-label-md text-label-md hover:gap-4 transition-all w-fit" href="#">
+                        Lihat Project <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Project Card: Jajan Online -->
+<div class="project-card bg-surface-container-lowest rounded-xl overflow-hidden group">
+<div class="aspect-video relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="An elegant e-commerce interface for local snacks called Jajan Online. The product cards feature soft shadows and tonal shifts against a near-black background. High-quality photography of traditional snacks is presented with a luxury editorial aesthetic. The color palette is restricted to desaturated tones with soft lavender functional elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS3kgYm8mY2MhXeYgJ6CDn5D0HoBSwuonsihOFZvSte0aaAhMCVQa0mVItYmledRIysZsj_AZ0kPX8t8XEEdtYLyqbnUYcbrH_-7sJbZHrUWwp4MmJih-xynncsxrPYf3-2RvsmnX8jrZbH6BiJ4bcS65UOWbz_iqpozwT8ac7VRd4agG4FG66QEkk4zSITsllkayeBzubcp2FI3WPScRBupqdCHAn-lLr9ZtHk6o5pbeplPqmj3GWjw">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-40 group-hover:opacity-20 transition-opacity"></div>
+</div>
+<div class="p-stack-md flex flex-col h-64 justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Jajan Online</h3>
+<span class="text-label-sm px-2 py-1 bg-secondary-container text-on-secondary-container rounded font-label-md">E-Commerce</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Bringing local snacks to a global market through a refined, user-centric shopping experience.</p>
+</div>
+<a class="flex items-center gap-2 text-primary font-label-md text-label-md hover:gap-4 transition-all w-fit" href="#">
+                        Lihat Project <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Project Card: Kaasir -->
+<div class="project-card bg-surface-container-lowest rounded-xl overflow-hidden group">
+<div class="aspect-video relative overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A minimalist Point of Sale (POS) system interface named Kaasir. The UI is designed for efficiency and speed with large touch targets and high-contrast typography. The background is a pure void black with structural elements in subtle grays and lavender buttons. The lighting feels ambient and soft, perfect for modern retail environments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE2rhJdpESzrHtoE6M4M6_NbYNkhrumGbUQeQcdwsTToQ0TFL7WvTJMwCu4VV_KfhNt3pB4n3ML22h4nT4HA9CVKtkDcu-pyoVMPeUbc-c_pEMeAoCXvebSeEO1HgyUkzUrDhut--pql6slc0-T9L5Nm2epiilOIYtvLE5aGNUD15RggHyNcbsdhN2hUwIiUqS7Fqfm_-AnS1dojN8c_2MwQBOJqpsTxn9J1zRHOptDk063YYEFA0IcQ">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-40 group-hover:opacity-20 transition-opacity"></div>
+</div>
+<div class="p-stack-md flex flex-col h-64 justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Kaasir</h3>
+<span class="text-label-sm px-2 py-1 bg-secondary-container text-on-secondary-container rounded font-label-md">SaaS</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">A modern POS system designed for the next generation of small business entrepreneurs.</p>
+</div>
+<a class="flex items-center gap-2 text-primary font-label-md text-label-md hover:gap-4 transition-all w-fit" href="#">
+                        Lihat Project <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Placeholder for Future Project -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-stack-lg text-center opacity-40 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-4xl mb-4 text-primary">add_circle</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Next Project</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Currently in development. Stay tuned for more explorations.</p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-surface border-t border-surface-container mt-stack-lg">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-lg w-full max-w-container-max mx-auto">
+<p class="font-label-md text-label-md text-on-surface-variant opacity-80 mb-4 md:mb-0">
+                © 2024 Sayyid Syafiq Abdul Aziz. Built for deep work.
+            </p>
+<div class="flex gap-gutter">
+<a class="text-on-surface-variant hover:text-primary transition-opacity font-label-md text-label-md" href="#">Github</a>
+<a class="text-on-surface-variant hover:text-primary transition-opacity font-label-md text-label-md" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-primary transition-opacity font-label-md text-label-md" href="#">Twitter</a>
+<a class="text-on-surface-variant hover:text-primary transition-opacity font-label-md text-label-md" href="#">Dribbble</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for project cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Optional subtle tilt effect or shine could be added here
+            });
+        });
+
+        // Sticky Navigation behavior
+        let lastScrollTop = 0;
+        const nav = document.querySelector('nav');
+        
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            lastScrollTop = scrollTop;
+        });
+    </script>
+
+
+</body></html>

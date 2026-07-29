@@ -1,346 +1,361 @@
 <!DOCTYPE html>
-<html lang="id">
+<html class="dark" lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sayyid Aziz | Web Developer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css" />
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Sayyid Syafiq | Programmer & Web Developer</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "background": "#0A0A0A",
+                "surface": "#131313",
+                "surface-dim": "#131313",
+                "surface-bright": "#3a3939",
+                "surface-container-lowest": "#0e0e0e",
+                "surface-container-low": "#1c1b1b",
+                "surface-container": "#201f1f",
+                "surface-container-high": "#2a2a2a",
+                "surface-container-highest": "#353534",
+                "surface-variant": "#353534",
+                "on-surface": "#e5e2e1",
+                "on-surface-variant": "#cbc4d0",
+                "inverse-surface": "#e5e2e1",
+                "inverse-on-surface": "#313030",
+                "outline": "#948e9a",
+                "outline-variant": "#49454f",
+                "surface-tint": "#d2bcfd",
+                "primary": "#d2bcfd",
+                "on-primary": "#38265c",
+                "primary-container": "#9b87c4",
+                "on-primary-container": "#311f55",
+                "inverse-primary": "#67558e",
+                "secondary": "#cbc3d9",
+                "on-secondary": "#322e3f",
+                "secondary-container": "#494456",
+                "on-secondary-container": "#b9b2c7",
+                "tertiary": "#cac4d0",
+                "on-tertiary": "#322f38",
+                "tertiary-container": "#948f9a",
+                "on-tertiary-container": "#2c2932",
+                "error": "#ffb4ab",
+                "on-error": "#690005",
+                "error-container": "#93000a",
+                "on-error-container": "#ffdad6",
+                "primary-fixed": "#eaddff",
+                "primary-fixed-dim": "#d2bcfd",
+                "on-primary-fixed": "#220f46",
+                "on-primary-fixed-variant": "#4f3d74",
+                "secondary-fixed": "#e7dff6",
+                "secondary-fixed-dim": "#cbc3d9",
+                "on-secondary-fixed": "#1d1929",
+                "on-secondary-fixed-variant": "#494456",
+                "tertiary-fixed": "#e7e0ec",
+                "tertiary-fixed-dim": "#cac4d0",
+                "on-tertiary-fixed": "#1d1a23",
+                "on-tertiary-fixed-variant": "#49454f",
+                "on-background": "#e5e2e1"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "unit": "4px",
+                "container-max": "1200px",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "margin-desktop": "48px",
+                "stack-sm": "8px",
+                "stack-md": "16px",
+                "stack-lg": "32px"
+              },
+              "fontFamily": {
+                "headline-xl": ["Geist", "sans-serif"],
+                "headline-lg": ["Geist", "sans-serif"],
+                "headline-lg-mobile": ["Geist", "sans-serif"],
+                "headline-md": ["Geist", "sans-serif"],
+                "body-lg": ["Inter", "sans-serif"],
+                "body-md": ["Inter", "sans-serif"],
+                "label-md": ["JetBrains Mono", "monospace"],
+                "label-sm": ["JetBrains Mono", "monospace"]
+              },
+              "fontSize": {
+                "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                "label-sm": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }]
+              }
+            },
+          },
+        }
+    </script>
+    <link rel="stylesheet" href="css/stitch.css">
 </head>
-<body class="dark">
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container font-body-md">
 
-    <div class="theme-toggle-fab" id="themeToggle" onclick="toggleTheme()">🌙</div>
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 w-full z-50 glass-header">
+        <nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-md max-w-container-max mx-auto">
+            <a href="index.html" class="text-base sm:text-lg font-semibold tracking-tight text-on-surface hover:text-primary transition-colors">
+                Sayyid Syafiq
+            </a>
 
-    <div class="wave">
-        <svg viewBox="0 0 1440 320">
-            <path fill="#6c7cff" fill-opacity="0.2"
-                d="M0,224L48,208C96,192,192,160,288,160C384,160,480,192,576,202.7C672,213,768,203,864,170.7C960,139,1056,85,1152,90.7C1248,96,1344,160,1392,192L1440,224V320H0Z" />
-        </svg>
-    </div>
-
-    <div class="particle book">📘</div>
-    <div class="particle pencil">✏️</div>
-    <div class="particle book2">📘</div>
-
-    <img class="anime-asset anime-left"   src="assets/gojo.webp" alt="Gojo Satoru" />
-    <img class="anime-asset anime-yuji"   src="assets/yuji.webp" alt="Yuji Itadori" />
-    <img class="anime-asset anime-yuta"   src="assets/yuta.webp" alt="Yuta Okkotsu" />
-
-    <header>
-        <div class="header-inner">
-            <div class="brand"><a href="index.html">sayyidazizii</a></div>
-            <div class="nav">
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="blog.html">Blog</a>
+            <div class="hidden md:flex items-center gap-stack-lg">
+                <a href="index.html" class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md">Home</a>
+                <a href="experience.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Experience</a>
+                <a href="projects.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Projects</a>
+                <a href="skills.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Stack</a>
+                <a href="education.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Education</a>
+                <a href="contact.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Contact</a>
+                <a href="blog.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Blog</a>
             </div>
-        </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openResumeModal()" class="hidden md:block bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">
+                    Resume
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-on-surface hover:text-primary transition-colors" aria-label="Toggle Navigation Menu">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </nav>
     </header>
 
-    <div class="profile-banner"></div>
-
-    <div class="layout">
-        <aside>
-            <a href="#skills">🛠 Skills</a>
-            <a href="#projects">📦 Projects</a>
-            <a href="blog.html">📝 Blog</a>
-            <a href="#contact">✉️ Contact</a>
-        </aside>
-
-        <main>
-            <!-- HERO -->
-            <section class="hero">
-                <div class="avatar-wrap">
-                    <img src="assets/img.webp" />
-                    <div class="verified">✓</div>
-                </div>
-                <h4>Programmer & Web Developer</h4>
-                <p>Pengembang web yang terus belajar dan berkembang.</p>
-                <div class="social">
-                    <a class="social-btn ig" href="https://instagram.com/sayyidazizii" target="_blank" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                            <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5zm0 7.4A2.9 2.9 0 1 1 14.9 12 2.9 2.9 0 0 1 12 14.9zm4.6-7.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/>
-                        </svg>
-                    </a>
-                    <a class="social-btn github" href="https://github.com/sayyidazizii" target="_blank" aria-label="GitHub">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                            <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.8 2.1 3.3 1.5.1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.7 5.1 18.7 5.4 18.7 5.4c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2.1v3.1c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/>
-                        </svg>
-                    </a>
-                    <a class="social-btn linkedin" href="https://linkedin.com/in/sayyidazizii" target="_blank" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                            <path d="M4.98 3.5C4.98 4.9 3.9 6 2.5 6S0 4.9 0 3.5 1.1 1 2.5 1s2.48 1.1 2.48 2.5zM.5 8h4v16h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.7-2.2 4 0 4.8 2.6 4.8 6v10h-4v-9c0-2.1 0-4.8-3-4.8s-3.4 2.3-3.4 4.7v9.1h-4V8z"/>
-                        </svg>
-                    </a>
-                </div>
-            </section>
-
-            <!-- SKILLS -->
-            <section id="skills" class="section">
-                <h3 class="section-title">Keahlian</h3>
-                <div class="grid">
-                    <div class="card">
-                        <h4>Frontend</h4>
-                        <span class="skill">HTML</span>
-                        <span class="skill">CSS</span>
-                        <span class="skill">JavaScript</span>
-                        <span class="skill">Bootstrap</span>
-                        <span class="skill">Tailwind CSS</span>
-                        <span class="skill">Flutter</span>
-                    </div>
-                    <div class="card">
-                        <h4>Backend</h4>
-                        <span class="skill">PHP</span>
-                        <span class="skill">Laravel</span>
-                        <span class="skill">Java</span>
-                        <span class="skill">Python</span>
-                        <span class="skill">MySQL</span>
-                        <span class="skill">PostgreSQL</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- PROJECTS -->
-            <section id="projects" class="section">
-                <h3 class="section-title">mini Projects</h3>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <a href="https://www.sayyidazizii.web.id/uptimestatus/" target="_blank">
-                            <img class="project-img" src="assets/projects/uptimestatus.jpg" alt="Uptime Status" />
-                        </a>
-                        <a href="https://www.sayyidazizii.web.id/uptimestatus/" target="_blank">
-                            <h5 class="project-title">Infra Status</h5>
-                        </a>
-                        <p class="project-desc">Monitor status layanan secara real-time via GitHub Actions.</p>
-                        <a href="https://www.sayyidazizii.web.id/uptimestatus/" target="_blank" class="project-btn">
-                            Lihat Project
-                            <svg class="project-btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4" />
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <a href="" target="_blank">
-                            <img class="project-img" src="assets/projects/kaasir.jpg" alt="Kaasir" />
-                        </a>
-                        <a href="" target="_blank">
-                            <h5 class="project-title">Kaasir</h5>
-                        </a>
-                        <p class="project-desc">Aplikasi kasir toko berbasis web untuk manajemen transaksi & produk.</p>
-                        <a href="" target="_blank" class="project-btn">
-                            Lihat Project
-                            <svg class="project-btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4" />
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <a href="https://www.sayyidazizii.web.id/proton" target="_blank">
-                            <img class="project-img" src="assets/projects/proton.jpg" alt="Progress Task" />
-                        </a>
-                        <a href="https://www.sayyidazizii.web.id/proton" target="_blank">
-                            <h5 class="project-title">Progress Task</h5>
-                        </a>
-                        <p class="project-desc">Website untuk catatan progress task</p>
-                        <a href="https://www.sayyidazizii.web.id/proton" target="_blank" class="project-btn">
-                            Lihat Project
-                            <svg class="project-btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4" />
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <a href="https://www.sayyidazizii.web.id/digital-library" target="_blank">
-                            <img class="project-img" src="assets/projects/digital-library.jpg" alt="Digital Library" />
-                        </a>
-                        <a href="https://www.sayyidazizii.web.id/digital-library" target="_blank">
-                            <h5 class="project-title">Digital Library</h5>
-                        </a>
-                        <p class="project-desc">Perpustakaan digital dengan tampilan anime modern.</p>
-                        <a href="https://www.sayyidazizii.web.id/digital-library" target="_blank" class="project-btn">
-                            Lihat Project
-                            <svg class="project-btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4" />
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="project-card">
-                        <a href="https://www.sayyidazizii.web.id/money-tracker/" target="_blank">
-                            <img class="project-img" src="assets/projects/money-tracker.jpg" alt="Money Tracker" />
-                        </a>
-                        <a href="https://www.sayyidazizii.web.id/money-tracker/" target="_blank">
-                            <h5 class="project-title">Money Tracker</h5>
-                        </a>
-                        <p class="project-desc">Aplikasi pencatatan keuangan harian berbasis web.</p>
-                        <a href="https://www.sayyidazizii.web.id/money-tracker/" target="_blank" class="project-btn">
-                            Lihat Project
-                            <svg class="project-btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4" />
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- CONTACT -->
-            <section id="contact" class="section">
-                <h3 class="section-title">Kontak</h3>
-                <p>Instagram: <strong>@sayyidazizii</strong></p>
-                <p>Email: <strong>sayyidsyafiq234@gmail.com</strong></p>
-            </section>
-        </main>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenuOverlay" onclick="toggleMobileMenu()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 transition-opacity"></div>
+    <div id="mobileMenu" class="hidden fixed top-0 right-0 w-4/5 max-w-xs h-full bg-surface border-l border-outline-variant/30 z-50 p-6 flex flex-col justify-between">
+        <div>
+            <div class="flex justify-between items-center mb-8">
+                <span class="text-base sm:text-lg text-on-surface font-semibold tracking-tight">Sayyid Syafiq</span>
+                <button onclick="toggleMobileMenu()" class="text-on-surface-variant hover:text-primary text-xl">✕</button>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <a href="index.html" class="text-primary font-bold text-lg py-2 border-b border-surface-container-high">Home</a>
+                <a href="experience.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Experience</a>
+                <a href="projects.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Projects</a>
+                <a href="skills.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Stack</a>
+                <a href="education.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Education</a>
+                <a href="contact.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Contact</a>
+                <a href="blog.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Blog</a>
+            </div>
+        </div>
+        <div>
+            <button onclick="openResumeModal()" class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-label-md hover:opacity-90">
+                Resume
+            </button>
+        </div>
     </div>
 
-    <footer>
-        © 2026 sayyidazizii
+    <!-- Main Content -->
+    <main class="min-h-screen pt-24 md:pt-32 pb-stack-lg flex flex-col items-center">
+        <!-- Hero Section -->
+        <section class="max-w-4xl w-full px-margin-mobile md:px-margin-desktop text-center flex flex-col items-center">
+            <!-- Profile Avatar with Verified Badge -->
+            <div class="relative mb-5 sm:mb-6 group">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-2 border-primary/50 shadow-2xl p-1 bg-surface-container">
+                    <img src="assets/foto.jpg" alt="Sayyid Syafiq" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="absolute bottom-0.5 right-0.5 sm:bottom-1 sm:right-1 bg-primary text-on-primary-container w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center font-bold text-[10px] sm:text-xs border-2 border-background shadow-lg" title="Verified Developer">
+                    ✓
+                </div>
+            </div>
+
+            <!-- Badge -->
+            <div class="inline-flex items-center px-3 py-1 mb-4 rounded-full bg-surface-container-high border border-outline-variant/30">
+                <span class="text-[11px] sm:text-xs font-medium text-primary uppercase tracking-widest">Programmer &amp; Web Developer</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-2xl sm:text-3xl md:text-4xl text-on-surface mb-3 sm:mb-4 max-w-2xl font-semibold tracking-tight leading-tight">
+                Sayyid Syafiq Abdul Aziz
+            </h1>
+
+            <!-- Tagline -->
+            <p class="text-xs sm:text-sm md:text-base text-on-surface-variant/90 mb-6 sm:mb-8 max-w-md leading-relaxed font-normal">
+                Pengembang web yang terus belajar dan berkembang dalam menciptakan solusi digital berperforma tinggi.
+            </p>
+
+            <!-- Location Indicator -->
+            <div class="flex items-center space-x-1.5 mb-8 text-on-surface-variant/80 text-xs sm:text-sm">
+                <span class="material-symbols-outlined text-primary text-base sm:text-lg">location_on</span>
+                <span>Karanganyar, Surakarta, Jawa Tengah</span>
+            </div>
+
+            <!-- Quick Contact Links -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mb-10 text-xs sm:text-sm">
+                <a class="flex items-center space-x-1.5 text-on-surface-variant hover:text-primary transition-colors group" href="mailto:sayyidsyafiq234@gmail.com">
+                    <span class="material-symbols-outlined text-base sm:text-lg group-hover:scale-110 transition-transform">mail</span>
+                    <span>sayyidsyafiq234@gmail.com</span>
+                </a>
+                <a class="flex items-center space-x-1.5 text-on-surface-variant hover:text-primary transition-colors group" href="https://linkedin.com/in/sayyidazizii" target="_blank">
+                    <span class="material-symbols-outlined text-base sm:text-lg group-hover:scale-110 transition-transform">share</span>
+                    <span>sayyidazizii</span>
+                </a>
+                <a class="flex items-center space-x-1.5 text-on-surface-variant hover:text-primary transition-colors group" href="https://github.com/sayyidazizii" target="_blank">
+                    <span class="material-symbols-outlined text-base sm:text-lg group-hover:scale-110 transition-transform">code</span>
+                    <span>GitHub</span>
+                </a>
+            </div>
+
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
+                <a class="w-full sm:w-auto bg-primary-container text-on-primary-container px-7 py-3 rounded-xl font-semibold text-xs sm:text-sm hover:opacity-90 transition-all active:scale-[0.98] shadow-lg shadow-primary-container/20 text-center" href="projects.html">
+                    Lihat Projects
+                </a>
+                <a class="w-full sm:w-auto bg-transparent border border-outline-variant text-on-surface px-7 py-3 rounded-xl font-medium text-xs sm:text-sm hover:bg-surface-container transition-all active:scale-[0.98] text-center" href="contact.html">
+                    Hubungi Saya
+                </a>
+            </div>
+        </section>
+
+        <!-- Bento-Style Feature Cards -->
+        <section class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop mt-16 sm:mt-24">
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-gutter">
+                <div class="tonal-card p-3 sm:p-5 md:p-8 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <span class="material-symbols-outlined text-primary text-xl sm:text-2xl md:text-3xl mb-2 sm:mb-4 block">code</span>
+                        <h3 class="text-[12px] sm:text-base md:text-xl text-on-surface mb-1 sm:mb-2 font-bold leading-tight">Modern Stack</h3>
+                        <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-80 leading-snug sm:leading-relaxed">Memanfaatkan teknologi terbaru seperti PHP, Laravel, Flutter, HTML5, CSS3, &amp; JS untuk web responsif.</p>
+                    </div>
+                    <a href="skills.html" class="mt-3 sm:mt-6 text-[10px] sm:text-xs md:text-sm font-medium text-primary hover:underline flex items-center gap-0.5 sm:gap-1">
+                        <span class="hidden sm:inline">Lihat Technical</span> Stack <span class="material-symbols-outlined text-[10px] sm:text-sm">arrow_forward</span>
+                    </a>
+                </div>
+
+                <div class="tonal-card p-3 sm:p-5 md:p-8 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <span class="material-symbols-outlined text-primary text-xl sm:text-2xl md:text-3xl mb-2 sm:mb-4 block">auto_awesome</span>
+                        <h3 class="text-[12px] sm:text-base md:text-xl text-on-surface mb-1 sm:mb-2 font-bold leading-tight">Clean Design</h3>
+                        <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-80 leading-snug sm:leading-relaxed">Estetika minimalis, performa tinggi, dan pengalaman pengguna intuitif tanpa distraksi.</p>
+                    </div>
+                    <a href="projects.html" class="mt-3 sm:mt-6 text-[10px] sm:text-xs md:text-sm font-medium text-primary hover:underline flex items-center gap-0.5 sm:gap-1">
+                        <span class="hidden sm:inline">Eksplor</span> Portofolio <span class="material-symbols-outlined text-[10px] sm:text-sm">arrow_forward</span>
+                    </a>
+                </div>
+
+                <div class="tonal-card p-3 sm:p-5 md:p-8 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <span class="material-symbols-outlined text-primary text-xl sm:text-2xl md:text-3xl mb-2 sm:mb-4 block">history_edu</span>
+                        <h3 class="text-[12px] sm:text-base md:text-xl text-on-surface mb-1 sm:mb-2 font-bold leading-tight">Constant Learning</h3>
+                        <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-80 leading-snug sm:leading-relaxed">Berkomitmen terus berkembang melalui studi akademis di UT dan pengalaman industri riil.</p>
+                    </div>
+                    <a href="experience.html" class="mt-3 sm:mt-6 text-[10px] sm:text-xs md:text-sm font-medium text-primary hover:underline flex items-center gap-0.5 sm:gap-1">
+                        <span class="hidden sm:inline">Lihat</span> Pengalaman <span class="material-symbols-outlined text-[10px] sm:text-sm">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Projects Section Preview -->
+        <section class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop mt-20 sm:mt-28">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-10 gap-4">
+                <div>
+                    <span class="text-xs sm:text-sm font-medium text-primary uppercase tracking-widest block mb-1">Featured Projects</span>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl text-on-surface font-bold">Mini Projects &amp; Solutions</h2>
+                </div>
+                <a href="projects.html" class="bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container transition-all px-6 py-3 rounded-lg font-label-md flex items-center gap-2">
+                    Semua Projects <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-gutter">
+                <!-- Project 1: GerakVita (Stitch) -->
+                <div class="project-card rounded-xl overflow-hidden flex flex-col justify-between">
+                    <div class="aspect-video relative overflow-hidden bg-surface-container">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/projects/gerakvita.jpg" alt="GerakVita Application">
+                    </div>
+                    <div class="p-2 sm:p-4 md:p-6 flex flex-col justify-between flex-1 min-h-[140px] sm:min-h-[180px] md:min-h-[220px]">
+                        <div>
+                            <div class="flex items-center justify-between mb-1 sm:mb-2">
+                                <h3 class="font-bold text-[11px] sm:text-base md:text-xl text-on-surface truncate" title="GerakVita">GerakVita</h3>
+                                <span class="hidden sm:inline-block text-[10px] sm:text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-label-md">Web App</span>
+                            </div>
+                            <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-90 mb-2 md:mb-4 line-clamp-2 sm:line-clamp-none">Fitness tracking for deep-work athletes.</p>
+                        </div>
+                        <a class="inline-flex items-center gap-1 sm:gap-2 text-primary text-[10px] sm:text-xs md:text-sm font-label-md hover:gap-3 transition-all" href="https://gerakvita.vercel.app" target="_blank">
+                            Buka <span class="material-symbols-outlined text-[12px] sm:text-sm">open_in_new</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Dwita Binatu (Stitch) -->
+                <div class="project-card rounded-xl overflow-hidden flex flex-col justify-between">
+                    <div class="aspect-video relative overflow-hidden bg-surface-container">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/projects/dwitabinatu.jpg" alt="Dwita Binatu Landing Page">
+                    </div>
+                    <div class="p-2 sm:p-4 md:p-6 flex flex-col justify-between flex-1 min-h-[140px] sm:min-h-[180px] md:min-h-[220px]">
+                        <div>
+                            <div class="flex items-center justify-between mb-1 sm:mb-2">
+                                <h3 class="font-bold text-[11px] sm:text-base md:text-xl text-on-surface truncate" title="Dwita Binatu">Dwita Binatu</h3>
+                                <span class="hidden sm:inline-block text-[10px] sm:text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-label-md">Landing</span>
+                            </div>
+                            <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-90 mb-2 md:mb-4 line-clamp-2 sm:line-clamp-none">Premium laundry service digital presence.</p>
+                        </div>
+                        <a class="inline-flex items-center gap-1 sm:gap-2 text-primary text-[10px] sm:text-xs md:text-sm font-label-md hover:gap-3 transition-all" href="projects.html">
+                            Detail <span class="material-symbols-outlined text-[12px] sm:text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: IDXPulse (Stitch) -->
+                <div class="project-card rounded-xl overflow-hidden flex flex-col justify-between">
+                    <div class="aspect-video relative overflow-hidden bg-surface-container">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/projects/idxpulse.jpg" alt="IDXPulse Stock Analytics">
+                    </div>
+                    <div class="p-2 sm:p-4 md:p-6 flex flex-col justify-between flex-1 min-h-[140px] sm:min-h-[180px] md:min-h-[220px]">
+                        <div>
+                            <div class="flex items-center justify-between mb-1 sm:mb-2">
+                                <h3 class="font-bold text-[11px] sm:text-base md:text-xl text-on-surface truncate" title="IDXPulse">IDXPulse</h3>
+                                <span class="hidden sm:inline-block text-[10px] sm:text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-label-md">Analytics</span>
+                            </div>
+                            <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-90 mb-2 md:mb-4 line-clamp-2 sm:line-clamp-none">Real-time stock monitoring dashboard.</p>
+                        </div>
+                        <a class="inline-flex items-center gap-1 sm:gap-2 text-primary text-[10px] sm:text-xs md:text-sm font-label-md hover:gap-3 transition-all" href="projects.html">
+                            Detail <span class="material-symbols-outlined text-[12px] sm:text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-surface border-t border-surface-container mt-20">
+        <div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-lg w-full max-w-container-max mx-auto">
+            <div class="mb-6 md:mb-0">
+                <div class="text-on-surface font-headline-md mb-1 font-bold">Sayyid Syafiq</div>
+                <p class="font-label-md text-label-md text-on-surface-variant opacity-80">© 2026 Sayyid Syafiq Abdul Aziz. Built for deep work.</p>
+            </div>
+            <div class="flex space-x-gutter">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="https://github.com/sayyidazizii" target="_blank">Github</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="https://linkedin.com/in/sayyidazizii" target="_blank">LinkedIn</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="https://instagram.com/sayyidazizii" target="_blank">Instagram</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="mailto:sayyidsyafiq234@gmail.com">Email</a>
+            </div>
+        </div>
     </footer>
 
-    <!-- ═══ FLOATING SPOTIFY FAB ═══ -->
-    <button class="spotify-fab" id="spotifyFab" aria-label="Buka playlist Spotify" onclick="toggleSpotifyModal()">
-        <span class="spotify-fab-ring"></span>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="white">
-            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
-        </svg>
-        <span class="spotify-fab-label">Playlist</span>
-    </button>
 
-    <!-- ═══ OVERLAY ═══ -->
-    <div class="spotify-overlay" id="spotifyOverlay" onclick="closeSpotifyModal()"></div>
 
-    <!-- ═══ SPOTIFY MODAL ═══ -->
-    <div class="spotify-modal" id="spotifyModal">
-        <div class="spotify-modal-header">
-            <div class="spotify-modal-title">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="#1DB954" style="flex-shrink:0">
-                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
-                </svg>
-                <span>Now Playing</span>
-                <span class="spotify-live-dot"></span>
-            </div>
-            <button class="spotify-modal-close" onclick="closeSpotifyModal()" aria-label="Tutup">✕</button>
-        </div>
-        <div class="spotify-modal-body">
-            <iframe
-                id="spotifyIframe"
-                src=""
-                data-src="https://open.spotify.com/embed/playlist/3srIw8BfMtvJSWgRflAor5?utm_source=generator&theme=0"
-                height="380"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy">
-            </iframe>
-        </div>
-        <p class="spotify-modal-note">🎧 playlist </p>
-    </div>
-
-    <!-- ═══ SCROLL TO TOP ═══ -->
+    <!-- Scroll To Top Button -->
     <button id="scrollTopBtn" aria-label="Kembali ke atas">
-        <img src="assets/kunai.png" alt="Back to top">
+        <img src="assets/kunai.png" alt="Back to top" onerror="this.src='https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/navigation/default/24px.svg'">
     </button>
 
-    <script>
-        /* ── THEME ── */
-        function toggleTheme() {
-            const isDark = document.body.classList.toggle("dark");
-            localStorage.setItem("theme", isDark ? "dark" : "light");
-            updateThemeIcon(isDark);
-        }
-
-        function updateThemeIcon(isDark) {
-            const toggleBtn = document.getElementById("themeToggle");
-            if (toggleBtn) toggleBtn.innerText = isDark ? "🌙" : "☀️";
-        }
-
-        // Initialize theme
-        const savedTheme = localStorage.getItem("theme") || "dark";
-        if (savedTheme === "light") {
-            document.body.classList.remove("dark");
-            updateThemeIcon(false);
-        } else {
-            document.body.classList.add("dark");
-            updateThemeIcon(true);
-        }
-
-        /* ── SCROLL TOP ── */
-        const scrollBtn = document.getElementById("scrollTopBtn");
-        window.addEventListener("scroll", () => {
-            scrollBtn.classList.toggle("show", window.scrollY > 300);
-        });
-        scrollBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
-        /* ── SPOTIFY MODAL ── */
-        let iframeLoaded = false;
-
-        function toggleSpotifyModal() {
-            const modal = document.getElementById("spotifyModal");
-            modal.classList.contains("open") ? closeSpotifyModal() : openSpotifyModal();
-        }
-
-        function openSpotifyModal() {
-            const iframe = document.getElementById("spotifyIframe");
-            if (!iframeLoaded) {
-                iframe.src = iframe.dataset.src;
-                iframeLoaded = true;
-            }
-            document.getElementById("spotifyModal").classList.add("open");
-            document.getElementById("spotifyOverlay").classList.add("open");
-            document.getElementById("spotifyFab").classList.add("active");
-        }
-
-        function closeSpotifyModal() {
-            document.getElementById("spotifyModal").classList.remove("open");
-            document.getElementById("spotifyOverlay").classList.remove("open");
-            document.getElementById("spotifyFab").classList.remove("active");
-        }
-
-        document.addEventListener("keydown", e => { if (e.key === "Escape") closeSpotifyModal(); });
-
-        /* ── FAB: turun sedikit saat user mulai scroll ── */
-        const fab = document.getElementById("spotifyFab");
-        window.addEventListener("scroll", () => {
-            fab.classList.toggle("scrolled", window.scrollY > 80);
-        });
-
-    </script>
-
-    <!-- Loading Screen -->
-    <div id="loader">
-        <img src="assets/asta.gif" alt="Loading..." />
-    </div>
-    <style>
-        #loader {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: #0d0d0d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.5s ease;
-        }
-        #loader img { width: 180px; border-radius: 12px; }
-        #loader.hide { opacity: 0; pointer-events: none; }
-    </style>
-    <script>
-        // Hide loader on page load
-        window.addEventListener("load", () => {
-            setTimeout(() => document.getElementById("loader").classList.add("hide"), 500);
-        });
-
-        // Show loader on internal link click
-        document.querySelectorAll("a[href]").forEach(a => {
-            const href = a.getAttribute("href");
-            if (!href.startsWith("#") && !href.startsWith("http") && !href.startsWith("mailto")) {
-                a.addEventListener("click", e => {
-                    e.preventDefault();
-                    const el = document.getElementById("loader");
-                    el.classList.remove("hide");
-                    el.style.opacity = "1";
-                    el.style.pointerEvents = "auto";
-                    setTimeout(() => window.location.href = href, 600);
-                });
-            }
-        });
-    </script>
-
+    <script src="js/script.js"></script>
 </body>
 </html>
