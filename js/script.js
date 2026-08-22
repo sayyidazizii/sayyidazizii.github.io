@@ -4,24 +4,21 @@
 // ==========================================================================
 
 // Global Navigation & Modal Handlers (Available Immediately)
-let _lastMobileMenuToggle = 0;
 window.toggleMobileMenu = function(forceClose) {
-    const now = Date.now();
-    if (now - _lastMobileMenuToggle < 150) return;
-    _lastMobileMenuToggle = now;
+    const dropdown = document.getElementById("mobileMenuDropdown");
+    const hamIcon = document.getElementById("hamburgerIcon");
+    const closeIcon = document.getElementById("closeMenuIcon");
+    if (!dropdown) return;
 
-    const drawer = document.getElementById("mobileMenuDrawer");
-    if (drawer) {
-        const isOpen = drawer.style.display === "block" || drawer.style.display === "flex" || (!drawer.classList.contains("hidden") && drawer.style.display !== "none");
-        if (isOpen || forceClose === true) {
-            drawer.style.display = "none";
-            drawer.classList.add("hidden");
-            document.body.style.overflow = "";
-        } else {
-            drawer.style.display = "block";
-            drawer.classList.remove("hidden");
-            document.body.style.overflow = "hidden";
-        }
+    const isHidden = dropdown.classList.contains("hidden");
+    if (!isHidden || forceClose === true) {
+        dropdown.classList.add("hidden");
+        if (hamIcon) hamIcon.classList.remove("hidden");
+        if (closeIcon) closeIcon.classList.add("hidden");
+    } else {
+        dropdown.classList.remove("hidden");
+        if (hamIcon) hamIcon.classList.add("hidden");
+        if (closeIcon) closeIcon.classList.remove("hidden");
     }
 };
 
@@ -129,17 +126,24 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
         console.warn('Project filter skipped:', err);
     }
+
+    // 8. Hero Headline Rotating Words Animation (index.html)
+    try {
+        initHeroWordRotator();
+    } catch (err) {
+        console.warn('Hero word rotator skipped:', err);
+    }
 });
 
 /* ==========================================================================
    Mobile Navigation Setup & Event Listeners
    ========================================================================== */
 function initMobileNav() {
-    const drawer = document.getElementById("mobileMenuDrawer");
+    const dropdown = document.getElementById("mobileMenuDropdown");
 
-    if (drawer) {
-        // Auto-close when clicking any link inside the mobile drawer
-        const links = drawer.querySelectorAll('a');
+    if (dropdown) {
+        // Auto-close when clicking any link inside the mobile dropdown
+        const links = dropdown.querySelectorAll('a');
         links.forEach(link => {
             link.addEventListener('click', () => {
                 window.toggleMobileMenu(true);
@@ -613,4 +617,83 @@ function initProjectFilter() {
             filterProjects();
         });
     }
+}
+
+/* ==========================================================================
+   7. Hero Rotating Headline Text Animation
+   ========================================================================== */
+function initHeroWordRotator() {
+    const wordEl = document.getElementById('heroRotatingWord');
+    if (!wordEl) return;
+
+    let words = ["PRECISION.", "PASSION.", "PERFORMANCE."];
+    try {
+        const customWords = wordEl.getAttribute('data-words');
+        if (customWords) {
+            const parsed = JSON.parse(customWords);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                words = parsed;
+            }
+        }
+    } catch (e) {
+        console.warn('Custom words parsing failed, using default words:', e);
+    }
+
+    let currentIndex = 0;
+    const displayDuration = 2600; // Duration word stays still
+    const animDuration = 550;     // Duration of exit transition
+    let rotatorInterval = null;
+
+    function nextWord() {
+        if (document.hidden) return;
+
+        // 1. Exit current word (slide up & fade out)
+        wordEl.classList.remove('word-active', 'word-enter');
+        wordEl.classList.add('word-exit');
+
+        setTimeout(() => {
+            // 2. Advance index and change text
+            currentIndex = (currentIndex + 1) % words.length;
+            wordEl.textContent = words[currentIndex];
+
+            // 3. Position below ready to enter
+            wordEl.classList.remove('word-exit');
+            wordEl.classList.add('word-enter');
+
+            // Force reflow
+            void wordEl.offsetWidth;
+
+            // 4. Animate to active (slide up into place)
+            requestAnimationFrame(() => {
+                wordEl.classList.remove('word-enter');
+                wordEl.classList.add('word-active');
+            });
+        }, animDuration);
+    }
+
+    function startRotator() {
+        if (!rotatorInterval) {
+            rotatorInterval = setInterval(nextWord, displayDuration + animDuration);
+        }
+    }
+
+    function stopRotator() {
+        if (rotatorInterval) {
+            clearInterval(rotatorInterval);
+            rotatorInterval = null;
+        }
+    }
+
+    // Initialize initial state
+    wordEl.classList.add('word-active');
+    startRotator();
+
+    // Pause on hidden tab to avoid timer backlog
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopRotator();
+        } else {
+            startRotator();
+        }
+    });
 }

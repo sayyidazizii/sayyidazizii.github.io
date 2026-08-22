@@ -400,11 +400,20 @@ body {
   transform: translateY(0);
 }
 
-/* Mobile Navigation Drawer System */
-#mobileMenuDrawer {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
+/* Utility for hiding scrollbar */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile Navigation Dropdown */
+#mobileMenuDropdown {
+  max-height: 80vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Scroll To Top Button */
@@ -446,5 +455,62 @@ body {
 @media (max-width: 768px) {
   .canvas-3d-container {
     min-height: 320px;
+  }
+}
+
+/* ==========================================================================
+   Hero Rotating Headline Text Animation
+   ========================================================================== */
+.hero-rotator-wrapper {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  padding-top: 0.04em;
+  margin-bottom: -0.08em;
+  line-height: 0.95;
+}
+
+.hero-rotating-word {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-rotating-word.word-exit {
+  transform: translateY(-110%);
+  opacity: 0;
+}
+
+.hero-rotating-word.word-enter {
+  transform: translateY(110%);
+  opacity: 0;
+  transition: none !important;
+}
+
+.hero-rotating-word.word-active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rotating-word {
+    transition: opacity 0.3s ease !important;
+    transform: none !important;
+  }
+  .hero-rotating-word.word-exit {
+    opacity: 0;
+    transform: none !important;
+  }
+  .hero-rotating-word.word-enter {
+    opacity: 0;
+    transform: none !important;
+  }
+  .hero-rotating-word.word-active {
+    opacity: 1;
+    transform: none !important;
   }
 }

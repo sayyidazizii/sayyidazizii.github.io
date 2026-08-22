@@ -43,22 +43,20 @@
     </script>
     <link rel="stylesheet" href="css/stitch.css">
     <script>
-        var _lastToggle = 0;
         function toggleMobileMenu(forceClose) {
-            var now = Date.now();
-            if (now - _lastToggle < 150) return;
-            _lastToggle = now;
-            var drawer = document.getElementById("mobileMenuDrawer");
-            if (!drawer) return;
-            var isCurrentlyOpen = drawer.style.display === "block" || drawer.style.display === "flex" || (!drawer.classList.contains("hidden") && drawer.style.display !== "none");
-            if (isCurrentlyOpen || forceClose === true) {
-                drawer.style.display = "none";
-                drawer.classList.add("hidden");
-                document.body.style.overflow = "";
+            var dropdown = document.getElementById("mobileMenuDropdown");
+            var hamIcon = document.getElementById("hamburgerIcon");
+            var closeIcon = document.getElementById("closeMenuIcon");
+            if (!dropdown) return;
+            var isHidden = dropdown.classList.contains("hidden");
+            if (!isHidden || forceClose === true) {
+                dropdown.classList.add("hidden");
+                if (hamIcon) hamIcon.classList.remove("hidden");
+                if (closeIcon) closeIcon.classList.add("hidden");
             } else {
-                drawer.style.display = "block";
-                drawer.classList.remove("hidden");
-                document.body.style.overflow = "hidden";
+                dropdown.classList.remove("hidden");
+                if (hamIcon) hamIcon.classList.add("hidden");
+                if (closeIcon) closeIcon.classList.remove("hidden");
             }
         }
     </script>
@@ -83,8 +81,8 @@
         </div>
     </div>
 
-    <!-- 2. Primary Navigation Bar -->
-    <header class="sticky top-0 bg-canvas/95 backdrop-blur-md z-40 border-b border-hairline-soft">
+    <!-- 2. Primary Navigation Bar + Native Mobile Dropdown -->
+    <header class="sticky top-0 bg-canvas/95 backdrop-blur-md z-50 border-b border-hairline-soft">
         <nav class="max-w-[1440px] mx-auto px-4 md:px-12 h-16 flex items-center justify-between">
             <!-- Brand Logo -->
             <a href="index.html" class="flex items-center gap-2 group">
@@ -106,75 +104,77 @@
             </div>
 
             <!-- Right Action Cluster -->
-            <div class="flex items-center gap-3">
-                <button onclick="openResumeModal()" class="hidden sm:inline-flex btn-primary text-xs py-2 px-5 font-semibold">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openResumeModal()" class="btn-primary text-xs py-2 px-4 sm:px-5 font-semibold">
                     RESUME
                 </button>
                 <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 bg-soft-cloud hover:bg-hairline text-ink rounded-full flex items-center justify-center border border-hairline transition-all active:scale-95 cursor-pointer" aria-label="Toggle Menu">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="closeMenuIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
         </nav>
-    </header>
 
-    <!-- 3. Mobile Navigation System -->
-    <div id="mobileMenuDrawer" class="hidden" style="display: none; position: fixed; inset: 0; z-index: 999999;">
-        <!-- Backdrop Overlay -->
-        <div onclick="toggleMobileMenu(true)" style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer;"></div>
+        <!-- Mobile Horizontal Quick-Nav Scroll Bar (Always Accessible on Mobile) -->
+        <div class="md:hidden border-t border-hairline-soft bg-white/95 backdrop-blur-sm px-3 py-2 overflow-x-auto scrollbar-none flex items-center gap-1.5 whitespace-nowrap text-xs font-medium">
+            <a href="index.html" class="px-3 py-1.5 rounded-full bg-soft-cloud text-charcoal hover:bg-hairline">Home</a>
+            <a href="experience.html" class="px-3 py-1.5 rounded-full bg-soft-cloud text-charcoal hover:bg-hairline">Experience</a>
+            <a href="projects.html" class="px-3 py-1.5 rounded-full bg-soft-cloud text-charcoal hover:bg-hairline">Projects</a>
+            <a href="skills.html" class="px-3 py-1.5 rounded-full bg-soft-cloud text-charcoal hover:bg-hairline">Stack</a>
+            <a href="education.html" class="px-3 py-1.5 rounded-full bg-ink text-white font-semibold shadow-sm">Education</a>
+            <a href="contact.html" class="px-3 py-1.5 rounded-full bg-soft-cloud text-charcoal hover:bg-hairline">Contact</a>
+            <a href="blog.html" class="px-3 py-1.5 rounded-full bg-soft-cloud text-charcoal hover:bg-hairline">Blog</a>
+        </div>
 
-        <!-- Drawer Content Panel -->
-        <div style="position: absolute; top: 0; right: 0; bottom: 0; width: 85%; max-width: 320px; height: 100%; height: 100dvh; background: #ffffff; color: #111111; border-left: 1px solid #cacacb; box-shadow: -10px 0 30px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: space-between; padding: 24px; overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 10;">
-            <div>
-                <div class="flex justify-between items-center pb-4 mb-6 border-b border-hairline">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 bg-ink text-white flex items-center justify-center font-bold text-sm tracking-tighter">SS</div>
-                        <span class="font-bold text-base tracking-tight text-ink">SAYYID SYAFIQ</span>
-                    </div>
-                    <button onclick="toggleMobileMenu(true)" class="w-9 h-9 rounded-full bg-soft-cloud flex items-center justify-center text-ink hover:bg-hairline transition-colors text-base font-bold cursor-pointer" aria-label="Close menu">✕</button>
-                </div>
-                <div class="flex flex-col space-y-1 text-base font-medium">
-                    <a href="index.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
-                        <span>Home</span>
-                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
-                    </a>
-                    <a href="experience.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
-                        <span>Experience</span>
-                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
-                    </a>
-                    <a href="projects.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
-                        <span>Projects</span>
-                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
-                    </a>
-                    <a href="skills.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
-                        <span>Stack &amp; Skills</span>
-                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
-                    </a>
-                    <a href="education.html" class="flex items-center justify-between py-3 px-3 rounded text-ink bg-soft-cloud font-semibold border-b border-hairline-soft">
-                        <span>Education</span>
-                        <span class="material-symbols-outlined text-sm text-ink">chevron_right</span>
-                    </a>
-                    <a href="contact.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
-                        <span>Contact</span>
-                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
-                    </a>
-                    <a href="blog.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
-                        <span>Blog</span>
-                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
-                    </a>
-                </div>
-            </div>
-            <div class="pt-6 mt-6 border-t border-hairline space-y-3">
-                <button onclick="toggleMobileMenu(true); openResumeModal();" class="btn-primary w-full py-3.5 text-sm font-semibold">
-                    View Resume
-                </button>
-                <a href="contact.html" class="btn-secondary w-full py-3.5 text-sm font-semibold text-center block">
-                    Contact Me
+        <!-- Mobile Full Dropdown Menu (Opened via Hamburger Button) -->
+        <div id="mobileMenuDropdown" class="hidden md:hidden border-t border-hairline bg-white shadow-2xl transition-all">
+            <div class="p-4 space-y-1">
+                <div class="text-[11px] font-bold text-mute uppercase tracking-widest px-3 pt-2 pb-1">Navigation Menu</div>
+                <a href="index.html" class="flex items-center justify-between py-2.5 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                    <span>Home</span>
+                    <span class="text-xs text-mute font-mono">00</span>
                 </a>
+                <a href="experience.html" class="flex items-center justify-between py-2.5 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                    <span>Experience</span>
+                    <span class="text-xs text-mute font-mono">01</span>
+                </a>
+                <a href="projects.html" class="flex items-center justify-between py-2.5 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                    <span>Projects</span>
+                    <span class="text-xs text-mute font-mono">02</span>
+                </a>
+                <a href="skills.html" class="flex items-center justify-between py-2.5 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                    <span>Technical Stack</span>
+                    <span class="text-xs text-mute font-mono">03</span>
+                </a>
+                <a href="education.html" class="flex items-center justify-between py-2.5 px-3 rounded bg-soft-cloud text-ink font-bold border-l-4 border-ink">
+                    <span>Education &amp; Credentials</span>
+                    <span class="text-xs text-ink font-semibold">Active</span>
+                </a>
+                <a href="contact.html" class="flex items-center justify-between py-2.5 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                    <span>Direct Contact</span>
+                    <span class="text-xs text-mute font-mono">05</span>
+                </a>
+                <a href="blog.html" class="flex items-center justify-between py-2.5 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                    <span>Engineering Journal</span>
+                    <span class="text-xs text-mute font-mono">06</span>
+                </a>
+
+                <!-- Action buttons inside dropdown -->
+                <div class="pt-4 mt-2 border-t border-hairline grid grid-cols-2 gap-2">
+                    <button onclick="toggleMobileMenu(true); openResumeModal();" class="btn-primary w-full py-3 text-xs font-semibold text-center">
+                        View Resume
+                    </button>
+                    <a href="contact.html" class="btn-secondary w-full py-3 text-xs font-semibold text-center">
+                        Contact Me
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
+    </header>
 
 
     <!-- Main Content Area -->
