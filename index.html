@@ -1,359 +1,614 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Sayyid Syafiq | Programmer & Web Developer</title>
+    <title>Sayyid Syafiq | Programmer &amp; Web Developer</title>
+    <meta name="description" content="Portfolio of Sayyid Syafiq Abdul Aziz - Programmer & Web Developer specializing in PHP, Laravel, Flutter, and high-performance digital systems.">
+
+    <!-- Three.js CDN for 3D Developer Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">
         tailwind.config = {
-          darkMode: "class",
           theme: {
             extend: {
-              "colors": {
-                "background": "#0A0A0A",
-                "surface": "#131313",
-                "surface-dim": "#131313",
-                "surface-bright": "#3a3939",
-                "surface-container-lowest": "#0e0e0e",
-                "surface-container-low": "#1c1b1b",
-                "surface-container": "#201f1f",
-                "surface-container-high": "#2a2a2a",
-                "surface-container-highest": "#353534",
-                "surface-variant": "#353534",
-                "on-surface": "#e5e2e1",
-                "on-surface-variant": "#cbc4d0",
-                "inverse-surface": "#e5e2e1",
-                "inverse-on-surface": "#313030",
-                "outline": "#948e9a",
-                "outline-variant": "#49454f",
-                "surface-tint": "#d2bcfd",
-                "primary": "#d2bcfd",
-                "on-primary": "#38265c",
-                "primary-container": "#9b87c4",
-                "on-primary-container": "#311f55",
-                "inverse-primary": "#67558e",
-                "secondary": "#cbc3d9",
-                "on-secondary": "#322e3f",
-                "secondary-container": "#494456",
-                "on-secondary-container": "#b9b2c7",
-                "tertiary": "#cac4d0",
-                "on-tertiary": "#322f38",
-                "tertiary-container": "#948f9a",
-                "on-tertiary-container": "#2c2932",
-                "error": "#ffb4ab",
-                "on-error": "#690005",
-                "error-container": "#93000a",
-                "on-error-container": "#ffdad6",
-                "primary-fixed": "#eaddff",
-                "primary-fixed-dim": "#d2bcfd",
-                "on-primary-fixed": "#220f46",
-                "on-primary-fixed-variant": "#4f3d74",
-                "secondary-fixed": "#e7dff6",
-                "secondary-fixed-dim": "#cbc3d9",
-                "on-secondary-fixed": "#1d1929",
-                "on-secondary-fixed-variant": "#494456",
-                "tertiary-fixed": "#e7e0ec",
-                "tertiary-fixed-dim": "#cac4d0",
-                "on-tertiary-fixed": "#1d1a23",
-                "on-tertiary-fixed-variant": "#49454f",
-                "on-background": "#e5e2e1"
+              colors: {
+                "canvas": "#ffffff",
+                "soft-cloud": "#f5f5f5",
+                "ink": "#111111",
+                "on-primary": "#ffffff",
+                "charcoal": "#39393b",
+                "ash": "#4b4b4d",
+                "mute": "#707072",
+                "stone": "#9e9ea0",
+                "hairline": "#cacacb",
+                "hairline-soft": "#e5e5e5",
+                "sale": "#d30005",
+                "sale-deep": "#780700",
+                "success": "#007d48",
+                "success-bright": "#1eaa52",
+                "info": "#1151ff",
+                "accent-teal": "#0a7281",
               },
-              "borderRadius": {
-                "DEFAULT": "0.25rem",
-                "lg": "0.5rem",
-                "xl": "0.75rem",
+              borderRadius: {
+                "none": "0px",
+                "sm": "18px",
+                "md": "24px",
+                "lg": "30px",
                 "full": "9999px"
               },
-              "spacing": {
-                "unit": "4px",
-                "container-max": "1200px",
-                "gutter": "24px",
-                "margin-mobile": "16px",
-                "margin-desktop": "48px",
-                "stack-sm": "8px",
-                "stack-md": "16px",
-                "stack-lg": "32px"
-              },
-              "fontFamily": {
-                "headline-xl": ["Geist", "sans-serif"],
-                "headline-lg": ["Geist", "sans-serif"],
-                "headline-lg-mobile": ["Geist", "sans-serif"],
-                "headline-md": ["Geist", "sans-serif"],
-                "body-lg": ["Inter", "sans-serif"],
-                "body-md": ["Inter", "sans-serif"],
-                "label-md": ["JetBrains Mono", "monospace"],
-                "label-sm": ["JetBrains Mono", "monospace"]
-              },
-              "fontSize": {
-                "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-                "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
-                "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
-                "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }],
-                "label-sm": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }]
+              spacing: {
+                "section": "48px"
               }
-            },
-          },
+            }
+          }
         }
     </script>
     <link rel="stylesheet" href="css/stitch.css">
+    <script>
+        var _lastToggle = 0;
+        function toggleMobileMenu(forceClose) {
+            var now = Date.now();
+            if (now - _lastToggle < 150) return;
+            _lastToggle = now;
+            var drawer = document.getElementById("mobileMenuDrawer");
+            if (!drawer) return;
+            var isCurrentlyOpen = drawer.style.display === "block" || drawer.style.display === "flex" || (!drawer.classList.contains("hidden") && drawer.style.display !== "none");
+            if (isCurrentlyOpen || forceClose === true) {
+                drawer.style.display = "none";
+                drawer.classList.add("hidden");
+                document.body.style.overflow = "";
+            } else {
+                drawer.style.display = "block";
+                drawer.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+            }
+        }
+    </script>
 </head>
-<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container font-body-md">
+<body class="bg-canvas text-ink antialiased selection:bg-ink selection:text-white relative overflow-x-hidden">
 
-    <!-- Top Navigation Bar -->
-    <header class="fixed top-0 w-full z-50 glass-header">
-        <nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-md max-w-container-max mx-auto">
-            <a href="index.html" class="text-base sm:text-lg font-semibold tracking-tight text-on-surface hover:text-primary transition-colors">
-                Sayyid Syafiq
+    <!-- 1. Utility Top Bar -->
+    <div class="bg-soft-cloud text-mute text-xs border-b border-hairline-soft py-2 px-4 md:px-12">
+        <div class="max-w-[1440px] mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-success"></span>
+                <span class="font-medium text-ink">Surakarta, Central Java</span>
+                <span class="hidden sm:inline">· Available for Collaboration</span>
+            </div>
+            <div class="flex items-center space-x-4 font-medium text-charcoal">
+                <a href="https://github.com/sayyidazizii" target="_blank" class="hover:text-ink transition-colors">GitHub</a>
+                <span>|</span>
+                <a href="https://linkedin.com/in/sayyidazizii" target="_blank" class="hover:text-ink transition-colors">LinkedIn</a>
+                <span>|</span>
+                <a href="contact.html" class="hover:text-ink transition-colors">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Primary Navigation Bar -->
+    <header class="sticky top-0 bg-canvas/95 backdrop-blur-md z-40 border-b border-hairline-soft">
+        <nav class="max-w-[1440px] mx-auto px-4 md:px-12 h-16 flex items-center justify-between">
+            <!-- Brand Logo / Lockup -->
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-ink text-white flex items-center justify-center font-bold text-base tracking-tighter">
+                    SS
+                </div>
+                <span class="font-bold text-lg tracking-tight text-ink">SAYYID SYAFIQ</span>
             </a>
 
-            <div class="hidden md:flex items-center gap-stack-lg">
-                <a href="index.html" class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md">Home</a>
-                <a href="experience.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Experience</a>
-                <a href="projects.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Projects</a>
-                <a href="skills.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Stack</a>
-                <a href="education.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Education</a>
-                <a href="contact.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Contact</a>
-                <a href="blog.html" class="text-on-surface-variant hover:text-primary transition-colors font-body-md">Blog</a>
+            <!-- Center Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8 text-[15px] font-medium text-charcoal">
+                <a href="index.html" class="text-ink font-bold border-b-2 border-ink py-5">Home</a>
+                <a href="experience.html" class="hover:text-ink transition-colors py-5 border-b-2 border-transparent hover:border-hairline">Experience</a>
+                <a href="projects.html" class="hover:text-ink transition-colors py-5 border-b-2 border-transparent hover:border-hairline">Projects</a>
+                <a href="skills.html" class="hover:text-ink transition-colors py-5 border-b-2 border-transparent hover:border-hairline">Stack</a>
+                <a href="education.html" class="hover:text-ink transition-colors py-5 border-b-2 border-transparent hover:border-hairline">Education</a>
+                <a href="contact.html" class="hover:text-ink transition-colors py-5 border-b-2 border-transparent hover:border-hairline">Contact</a>
+                <a href="blog.html" class="hover:text-ink transition-colors py-5 border-b-2 border-transparent hover:border-hairline">Blog</a>
             </div>
 
+            <!-- Right Action Cluster -->
             <div class="flex items-center gap-3">
-                <button onclick="openResumeModal()" class="hidden md:block bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">
-                    Resume
+                <button onclick="openResumeModal()" class="hidden sm:inline-flex btn-primary text-xs py-2 px-5 font-semibold">
+                    RESUME
                 </button>
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-on-surface hover:text-primary transition-colors" aria-label="Toggle Navigation Menu">
-                    <span class="material-symbols-outlined text-2xl">menu</span>
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 bg-soft-cloud hover:bg-hairline text-ink rounded-full flex items-center justify-center border border-hairline transition-all active:scale-95 cursor-pointer" aria-label="Toggle Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
                 </button>
             </div>
         </nav>
     </header>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenuOverlay" onclick="toggleMobileMenu()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 transition-opacity"></div>
-    <div id="mobileMenu" class="hidden fixed top-0 right-0 w-4/5 max-w-xs h-full bg-surface border-l border-outline-variant/30 z-50 p-6 flex flex-col justify-between">
-        <div>
-            <div class="flex justify-between items-center mb-8">
-                <span class="text-base sm:text-lg text-on-surface font-semibold tracking-tight">Sayyid Syafiq</span>
-                <button onclick="toggleMobileMenu()" class="text-on-surface-variant hover:text-primary text-xl">✕</button>
+    <!-- 3. Mobile Navigation System -->
+    <div id="mobileMenuDrawer" class="hidden" style="display: none; position: fixed; inset: 0; z-index: 999999;">
+        <!-- Backdrop Overlay -->
+        <div onclick="toggleMobileMenu(true)" style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer;"></div>
+
+        <!-- Drawer Content Panel -->
+        <div style="position: absolute; top: 0; right: 0; bottom: 0; width: 85%; max-width: 320px; height: 100%; height: 100dvh; background: #ffffff; color: #111111; border-left: 1px solid #cacacb; box-shadow: -10px 0 30px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: space-between; padding: 24px; overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 10;">
+            <div>
+                <div class="flex justify-between items-center pb-4 mb-6 border-b border-hairline">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-ink text-white flex items-center justify-center font-bold text-sm tracking-tighter">SS</div>
+                        <span class="font-bold text-base tracking-tight text-ink">SAYYID SYAFIQ</span>
+                    </div>
+                    <button onclick="toggleMobileMenu(true)" class="w-9 h-9 rounded-full bg-soft-cloud flex items-center justify-center text-ink hover:bg-hairline transition-colors text-base font-bold cursor-pointer" aria-label="Close menu">✕</button>
+                </div>
+                <div class="flex flex-col space-y-1 text-base font-medium">
+                    <a href="index.html" class="flex items-center justify-between py-3 px-3 rounded text-ink bg-soft-cloud font-semibold border-b border-hairline-soft">
+                        <span>Home</span>
+                        <span class="material-symbols-outlined text-sm text-ink">chevron_right</span>
+                    </a>
+                    <a href="experience.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                        <span>Experience</span>
+                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
+                    </a>
+                    <a href="projects.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                        <span>Projects</span>
+                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
+                    </a>
+                    <a href="skills.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                        <span>Stack &amp; Skills</span>
+                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
+                    </a>
+                    <a href="education.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                        <span>Education</span>
+                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
+                    </a>
+                    <a href="contact.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                        <span>Contact</span>
+                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
+                    </a>
+                    <a href="blog.html" class="flex items-center justify-between py-3 px-3 rounded text-charcoal hover:text-ink hover:bg-soft-cloud border-b border-hairline-soft">
+                        <span>Blog</span>
+                        <span class="material-symbols-outlined text-sm text-mute">chevron_right</span>
+                    </a>
+                </div>
             </div>
-            <div class="flex flex-col space-y-4">
-                <a href="index.html" class="text-primary font-bold text-lg py-2 border-b border-surface-container-high">Home</a>
-                <a href="experience.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Experience</a>
-                <a href="projects.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Projects</a>
-                <a href="skills.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Stack</a>
-                <a href="education.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Education</a>
-                <a href="contact.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Contact</a>
-                <a href="blog.html" class="text-on-surface hover:text-primary text-lg font-medium py-2 border-b border-surface-container-high">Blog</a>
+            <div class="pt-6 mt-6 border-t border-hairline space-y-3">
+                <button onclick="toggleMobileMenu(true); openResumeModal();" class="btn-primary w-full py-3.5 text-sm font-semibold">
+                    View Resume
+                </button>
+                <a href="contact.html" class="btn-secondary w-full py-3.5 text-sm font-semibold text-center block">
+                    Contact Me
+                </a>
             </div>
-        </div>
-        <div>
-            <button onclick="openResumeModal()" class="w-full bg-primary-container text-on-primary-container py-3 rounded-lg font-label-md hover:opacity-90">
-                Resume
-            </button>
         </div>
     </div>
 
-    <!-- Main Content -->
-    <main class="min-h-screen pt-24 md:pt-32 pb-stack-lg flex flex-col items-center">
-        <!-- Hero Section -->
-        <section class="max-w-4xl w-full px-margin-mobile md:px-margin-desktop text-center flex flex-col items-center">
-            <!-- Profile Avatar with Verified Badge -->
-            <div class="relative mb-5 sm:mb-6 group">
-                <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full overflow-hidden border-2 border-primary/50 shadow-2xl p-1 bg-surface-container">
-                    <img src="assets/foto.jpg" alt="Sayyid Syafiq" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500">
-                </div>
-                <div class="absolute bottom-0.5 right-0.5 sm:bottom-1 sm:right-1 bg-primary text-on-primary-container w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center font-bold text-[10px] sm:text-xs border-2 border-background shadow-lg" title="Verified Developer">
-                    ✓
-                </div>
-            </div>
+    <!-- Main Content Area -->
+    <main class="min-h-screen relative">
 
-            <!-- Badge -->
-            <div class="inline-flex items-center px-3 py-1 mb-4 rounded-full bg-surface-container-high border border-outline-variant/30">
-                <span class="text-[11px] sm:text-xs font-medium text-primary uppercase tracking-widest">Programmer &amp; Web Developer</span>
-            </div>
+        <!-- Parallax Background Typography 1 -->
+        <div class="parallax-watermark top-24 left-0" data-speed="0.22" data-direction="horizontal">
+            FULL-STACK · PRECISION · ARCHITECTURE ·
+        </div>
 
-            <!-- Main Headline -->
-            <h1 class="text-2xl sm:text-3xl md:text-4xl text-on-surface mb-3 sm:mb-4 max-w-2xl font-semibold tracking-tight leading-tight">
-                Sayyid Syafiq Abdul Aziz
-            </h1>
+        <!-- 4. Hero Campaign Tile with 3D Animated Developer Scene -->
+        <section class="max-w-[1440px] mx-auto px-4 md:px-12 pt-8 pb-8 relative z-10">
+            <div class="relative bg-soft-cloud border border-hairline overflow-hidden shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[560px] lg:min-h-[620px] items-center">
+                    
+                    <!-- Left Hero Copy -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 md:p-14 flex flex-col justify-between h-full z-10">
+                        <div>
+                            <div class="inline-flex items-center gap-2 mb-4">
+                                <span class="badge-promo">ENGINEERED FOR HIGH PERFORMANCE</span>
+                            </div>
+                            
+                            <h1 class="font-display-campaign text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-ink leading-none tracking-tight mb-4">
+                                CODE WITH<br>PRECISION.
+                            </h1>
 
-            <!-- Tagline -->
-            <p class="text-xs sm:text-sm md:text-base text-on-surface-variant/90 mb-6 sm:mb-8 max-w-md leading-relaxed font-normal">
-                Pengembang web yang terus belajar dan berkembang dalam menciptakan solusi digital berperforma tinggi.
-            </p>
+                            <p class="text-charcoal text-base sm:text-lg max-w-xl font-normal leading-relaxed mb-8">
+                                I am <strong class="text-ink font-semibold">Sayyid Syafiq Abdul Aziz</strong>, a full-stack web developer building scalable architectures, intuitive interfaces, and high-impact digital solutions.
+                            </p>
+                        </div>
 
-            <!-- Location Indicator -->
-            <div class="flex items-center space-x-1.5 mb-8 text-on-surface-variant/80 text-xs sm:text-sm">
-                <span class="material-symbols-outlined text-primary text-base sm:text-lg">location_on</span>
-                <span>Karanganyar, Surakarta, Jawa Tengah</span>
-            </div>
-
-            <!-- Quick Contact Links -->
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mb-10 text-xs sm:text-sm">
-                <a class="flex items-center space-x-1.5 text-on-surface-variant hover:text-primary transition-colors group" href="mailto:sayyidsyafiq234@gmail.com">
-                    <span class="material-symbols-outlined text-base sm:text-lg group-hover:scale-110 transition-transform">mail</span>
-                    <span>sayyidsyafiq234@gmail.com</span>
-                </a>
-                <a class="flex items-center space-x-1.5 text-on-surface-variant hover:text-primary transition-colors group" href="https://linkedin.com/in/sayyidazizii" target="_blank">
-                    <span class="material-symbols-outlined text-base sm:text-lg group-hover:scale-110 transition-transform">share</span>
-                    <span>sayyidazizii</span>
-                </a>
-                <a class="flex items-center space-x-1.5 text-on-surface-variant hover:text-primary transition-colors group" href="https://github.com/sayyidazizii" target="_blank">
-                    <span class="material-symbols-outlined text-base sm:text-lg group-hover:scale-110 transition-transform">code</span>
-                    <span>GitHub</span>
-                </a>
-            </div>
-
-            <!-- CTAs -->
-            <div class="flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
-                <a class="w-full sm:w-auto bg-primary-container text-on-primary-container px-7 py-3 rounded-xl font-semibold text-xs sm:text-sm hover:opacity-90 transition-all active:scale-[0.98] shadow-lg shadow-primary-container/20 text-center" href="projects.html">
-                    Lihat Projects
-                </a>
-                <a class="w-full sm:w-auto bg-transparent border border-outline-variant text-on-surface px-7 py-3 rounded-xl font-medium text-xs sm:text-sm hover:bg-surface-container transition-all active:scale-[0.98] text-center" href="contact.html">
-                    Hubungi Saya
-                </a>
-            </div>
-        </section>
-
-        <!-- Bento-Style Feature Cards -->
-        <section class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop mt-16 sm:mt-24">
-            <div class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-gutter">
-                <div class="tonal-card p-3 sm:p-5 md:p-8 rounded-xl flex flex-col justify-between">
-                    <div>
-                        <span class="material-symbols-outlined text-primary text-xl sm:text-2xl md:text-3xl mb-2 sm:mb-4 block">code</span>
-                        <h3 class="text-[12px] sm:text-base md:text-xl text-on-surface mb-1 sm:mb-2 font-bold leading-tight">Modern Stack</h3>
-                        <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-80 leading-snug sm:leading-relaxed">Memanfaatkan teknologi terbaru seperti PHP, Laravel, Flutter, HTML5, CSS3, &amp; JS untuk web responsif.</p>
+                        <!-- CTA Cluster -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="projects.html" class="btn-primary">
+                                <span>Explore Projects</span>
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                            <a href="contact.html" class="btn-secondary">
+                                <span>Get in Touch</span>
+                            </a>
+                            <button onclick="openResumeModal()" class="btn-secondary">
+                                <span>Quick CV</span>
+                            </button>
+                        </div>
                     </div>
-                    <a href="skills.html" class="mt-3 sm:mt-6 text-[10px] sm:text-xs md:text-sm font-medium text-primary hover:underline flex items-center gap-0.5 sm:gap-1">
-                        <span class="hidden sm:inline">Lihat Technical</span> Stack <span class="material-symbols-outlined text-[10px] sm:text-sm">arrow_forward</span>
-                    </a>
-                </div>
 
-                <div class="tonal-card p-3 sm:p-5 md:p-8 rounded-xl flex flex-col justify-between">
-                    <div>
-                        <span class="material-symbols-outlined text-primary text-xl sm:text-2xl md:text-3xl mb-2 sm:mb-4 block">auto_awesome</span>
-                        <h3 class="text-[12px] sm:text-base md:text-xl text-on-surface mb-1 sm:mb-2 font-bold leading-tight">Clean Design</h3>
-                        <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-80 leading-snug sm:leading-relaxed">Estetika minimalis, performa tinggi, dan pengalaman pengguna intuitif tanpa distraksi.</p>
+                    <!-- Right Visual Stage: 3D Animated Web Developer Scene -->
+                    <div class="lg:col-span-5 relative h-full min-h-[400px] lg:min-h-[620px] bg-canvas flex items-center justify-center border-t lg:border-t-0 lg:border-l border-hairline overflow-hidden">
+                        <div class="canvas-3d-container">
+                            <canvas id="developer3DCanvas"></canvas>
+                        </div>
                     </div>
-                    <a href="projects.html" class="mt-3 sm:mt-6 text-[10px] sm:text-xs md:text-sm font-medium text-primary hover:underline flex items-center gap-0.5 sm:gap-1">
-                        <span class="hidden sm:inline">Eksplor</span> Portofolio <span class="material-symbols-outlined text-[10px] sm:text-sm">arrow_forward</span>
-                    </a>
-                </div>
 
-                <div class="tonal-card p-3 sm:p-5 md:p-8 rounded-xl flex flex-col justify-between">
-                    <div>
-                        <span class="material-symbols-outlined text-primary text-xl sm:text-2xl md:text-3xl mb-2 sm:mb-4 block">history_edu</span>
-                        <h3 class="text-[12px] sm:text-base md:text-xl text-on-surface mb-1 sm:mb-2 font-bold leading-tight">Constant Learning</h3>
-                        <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-80 leading-snug sm:leading-relaxed">Berkomitmen terus berkembang melalui studi akademis di UT dan pengalaman industri riil.</p>
-                    </div>
-                    <a href="experience.html" class="mt-3 sm:mt-6 text-[10px] sm:text-xs md:text-sm font-medium text-primary hover:underline flex items-center gap-0.5 sm:gap-1">
-                        <span class="hidden sm:inline">Lihat</span> Pengalaman <span class="material-symbols-outlined text-[10px] sm:text-sm">arrow_forward</span>
-                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- Selected Projects Section Preview -->
-        <section class="w-full max-w-container-max px-margin-mobile md:px-margin-desktop mt-20 sm:mt-28">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-10 gap-4">
+        <!-- 5. Infinite Kinetic Marquee / Typographic Ticker -->
+        <div class="marquee-wrapper my-6">
+            <div class="marquee-track font-display-campaign text-2xl sm:text-3xl tracking-wider">
+                <span class="mx-6">FULL-STACK ARCHITECTURE</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">PHP 8 &amp; LARAVEL EXPERT</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">HIGH-THROUGHPUT APIS</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">CLEAN UI &amp; TAILWIND CSS</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">POSTGRESQL &amp; SQL SERVER</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">MINIMAL NOISE MAXIMUM OUTPUT</span>
+                <span class="text-mute">/</span>
+            </div>
+            <div class="marquee-track font-display-campaign text-2xl sm:text-3xl tracking-wider" aria-hidden="true">
+                <span class="mx-6">FULL-STACK ARCHITECTURE</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">PHP 8 &amp; LARAVEL EXPERT</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">HIGH-THROUGHPUT APIS</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">CLEAN UI &amp; TAILWIND CSS</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">POSTGRESQL &amp; SQL SERVER</span>
+                <span class="text-mute">/</span>
+                <span class="mx-6">MINIMAL NOISE MAXIMUM OUTPUT</span>
+                <span class="text-mute">/</span>
+            </div>
+        </div>
+
+        <!-- 6. Editorial Stats / Metric Bar -->
+        <section class="max-w-[1440px] mx-auto px-4 md:px-12 my-14 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 border-y border-hairline py-6 gap-6">
+                <div class="reveal-item">
+                    <span class="font-display-campaign text-4xl sm:text-5xl text-ink">3+</span>
+                    <p class="text-xs text-mute font-medium uppercase tracking-wider mt-1">Years Industry Exp.</p>
+                </div>
+                <div class="reveal-item">
+                    <span class="font-display-campaign text-4xl sm:text-5xl text-ink">10+</span>
+                    <p class="text-xs text-mute font-medium uppercase tracking-wider mt-1">Projects Delivered</p>
+                </div>
+                <div class="reveal-item">
+                    <span class="font-display-campaign text-4xl sm:text-5xl text-ink">100%</span>
+                    <p class="text-xs text-mute font-medium uppercase tracking-wider mt-1">Modern Architecture</p>
+                </div>
+                <div class="reveal-item">
+                    <span class="font-display-campaign text-4xl sm:text-5xl text-ink">S1</span>
+                    <p class="text-xs text-mute font-medium uppercase tracking-wider mt-1">Information Systems (UT)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parallax Background Typography 2 -->
+        <div class="parallax-watermark top-[950px] right-0" data-speed="0.16" data-direction="horizontal">
+            CATALOG 2026 · SELECTED WORKS ·
+        </div>
+
+        <!-- 7. Featured Projects Catalog (Tight 3-up 8px-grid / 0px radius cards) -->
+        <section class="max-w-[1440px] mx-auto px-4 md:px-12 mb-20 relative z-10">
+            <!-- Section Header -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4 pb-4 border-b border-hairline">
                 <div>
-                    <span class="text-xs sm:text-sm font-medium text-primary uppercase tracking-widest block mb-1">Featured Projects</span>
-                    <h2 class="text-xl sm:text-2xl md:text-3xl text-on-surface font-bold">Mini Projects &amp; Solutions</h2>
+                    <span class="text-xs font-bold text-mute uppercase tracking-widest block mb-1">SELECTED CATALOG</span>
+                    <h2 class="font-display-campaign text-4xl sm:text-5xl text-ink tracking-tight">FEATURED WORKS</h2>
                 </div>
-                <a href="projects.html" class="bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container transition-all px-6 py-3 rounded-lg font-label-md flex items-center gap-2">
-                    Semua Projects <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                </a>
+                <div class="flex items-center gap-3">
+                    <a href="projects.html" class="btn-secondary text-xs py-2 px-5 font-semibold">
+                        View All (8 Projects)
+                    </a>
+                </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-gutter">
-                <!-- Project 1: GerakVita (Stitch) -->
-                <div class="project-card rounded-xl overflow-hidden flex flex-col justify-between">
-                    <div class="aspect-video relative overflow-hidden bg-surface-container">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/projects/gerakvita.jpg" alt="GerakVita Application">
-                    </div>
-                    <div class="p-2 sm:p-4 md:p-6 flex flex-col justify-between flex-1 min-h-[140px] sm:min-h-[180px] md:min-h-[220px]">
-                        <div>
-                            <div class="flex items-center justify-between mb-1 sm:mb-2">
-                                <h3 class="font-bold text-[11px] sm:text-base md:text-xl text-on-surface truncate" title="GerakVita">GerakVita</h3>
-                                <span class="hidden sm:inline-block text-[10px] sm:text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-label-md">Web App</span>
-                            </div>
-                            <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-90 mb-2 md:mb-4 line-clamp-2 sm:line-clamp-none">Fitness tracking for deep-work athletes.</p>
+            <!-- 3-Column Product Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                
+                <!-- Product Card 1: GerakVita -->
+                <div class="product-card group reveal-item">
+                    <div class="card-image-wrap border border-hairline-soft">
+                        <img src="assets/projects/gerakvita.jpg" alt="GerakVita Application" loading="lazy">
+                        <div class="absolute top-3 left-3">
+                            <span class="badge-promo">LIVE WEB APP</span>
                         </div>
-                        <a class="inline-flex items-center gap-1 sm:gap-2 text-primary text-[10px] sm:text-xs md:text-sm font-label-md hover:gap-3 transition-all" href="https://gerakvita.vercel.app" target="_blank">
-                            Buka <span class="material-symbols-outlined text-[12px] sm:text-sm">open_in_new</span>
-                        </a>
+                    </div>
+                    <div class="pt-4 flex flex-col justify-between flex-grow">
+                        <div>
+                            <!-- Swatch Dots -->
+                            <div class="flex items-center gap-1.5 mb-2">
+                                <span class="swatch-dot active bg-ink"></span>
+                                <span class="swatch-dot bg-mute"></span>
+                                <span class="swatch-dot bg-[#1151ff]"></span>
+                            </div>
+                            <span class="text-xs text-mute font-medium uppercase">Web Application · Next.js / Tailwind</span>
+                            <h3 class="font-bold text-lg text-ink group-hover:text-charcoal transition-colors mt-0.5">GerakVita</h3>
+                            <p class="text-sm text-charcoal mt-1 line-clamp-2">Fitness tracking and workout management platform designed for deep-work athletes.</p>
+                        </div>
+                        <div class="pt-4 mt-2 flex items-center justify-between border-t border-hairline-soft">
+                            <span class="text-xs font-semibold text-success flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Active Deployment
+                            </span>
+                            <a href="https://gerakvita.vercel.app" target="_blank" class="btn-primary text-xs py-2 px-4">
+                                Launch App ↗
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 2: Dwita Binatu (Stitch) -->
-                <div class="project-card rounded-xl overflow-hidden flex flex-col justify-between">
-                    <div class="aspect-video relative overflow-hidden bg-surface-container">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/projects/dwitabinatu.jpg" alt="Dwita Binatu Landing Page">
-                    </div>
-                    <div class="p-2 sm:p-4 md:p-6 flex flex-col justify-between flex-1 min-h-[140px] sm:min-h-[180px] md:min-h-[220px]">
-                        <div>
-                            <div class="flex items-center justify-between mb-1 sm:mb-2">
-                                <h3 class="font-bold text-[11px] sm:text-base md:text-xl text-on-surface truncate" title="Dwita Binatu">Dwita Binatu</h3>
-                                <span class="hidden sm:inline-block text-[10px] sm:text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-label-md">Landing</span>
-                            </div>
-                            <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-90 mb-2 md:mb-4 line-clamp-2 sm:line-clamp-none">Premium laundry service digital presence.</p>
+                <!-- Product Card 2: Dwita Binatu -->
+                <div class="product-card group reveal-item">
+                    <div class="card-image-wrap border border-hairline-soft">
+                        <img src="assets/projects/dwitabinatu.jpg" alt="Dwita Binatu Landing Page" loading="lazy">
+                        <div class="absolute top-3 left-3">
+                            <span class="badge-promo">COMMERCIAL</span>
                         </div>
-                        <a class="inline-flex items-center gap-1 sm:gap-2 text-primary text-[10px] sm:text-xs md:text-sm font-label-md hover:gap-3 transition-all" href="projects.html">
-                            Detail <span class="material-symbols-outlined text-[12px] sm:text-sm">arrow_forward</span>
-                        </a>
+                    </div>
+                    <div class="pt-4 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center gap-1.5 mb-2">
+                                <span class="swatch-dot active bg-ink"></span>
+                                <span class="swatch-dot bg-[#0a7281]"></span>
+                            </div>
+                            <span class="text-xs text-mute font-medium uppercase">Business Landing Page · Modern Web</span>
+                            <h3 class="font-bold text-lg text-ink group-hover:text-charcoal transition-colors mt-0.5">Dwita Binatu</h3>
+                            <p class="text-sm text-charcoal mt-1 line-clamp-2">Premium commercial laundry service digital presence with service catalog and fast order flow.</p>
+                        </div>
+                        <div class="pt-4 mt-2 flex items-center justify-between border-t border-hairline-soft">
+                            <span class="text-xs font-semibold text-charcoal">Commercial Release</span>
+                            <a href="https://dwitabinatu.vercel.app/" target="_blank" class="btn-primary text-xs py-2 px-4">
+                                Launch Site ↗
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 3: IDXPulse (Stitch) -->
-                <div class="project-card rounded-xl overflow-hidden flex flex-col justify-between">
-                    <div class="aspect-video relative overflow-hidden bg-surface-container">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/projects/idxpulse.jpg" alt="IDXPulse Stock Analytics">
-                    </div>
-                    <div class="p-2 sm:p-4 md:p-6 flex flex-col justify-between flex-1 min-h-[140px] sm:min-h-[180px] md:min-h-[220px]">
-                        <div>
-                            <div class="flex items-center justify-between mb-1 sm:mb-2">
-                                <h3 class="font-bold text-[11px] sm:text-base md:text-xl text-on-surface truncate" title="IDXPulse">IDXPulse</h3>
-                                <span class="hidden sm:inline-block text-[10px] sm:text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-label-md">Analytics</span>
-                            </div>
-                            <p class="text-[10px] sm:text-xs md:text-sm text-on-surface-variant opacity-90 mb-2 md:mb-4 line-clamp-2 sm:line-clamp-none">Real-time stock monitoring dashboard.</p>
+                <!-- Product Card 3: IDXPulse -->
+                <div class="product-card group reveal-item">
+                    <div class="card-image-wrap border border-hairline-soft">
+                        <img src="assets/projects/idxpulse.jpg" alt="IDXPulse Stock Analytics" loading="lazy">
+                        <div class="absolute top-3 left-3">
+                            <span class="badge-promo">ANALYTICS</span>
                         </div>
-                        <a class="inline-flex items-center gap-1 sm:gap-2 text-primary text-[10px] sm:text-xs md:text-sm font-label-md hover:gap-3 transition-all" href="projects.html">
-                            Detail <span class="material-symbols-outlined text-[12px] sm:text-sm">arrow_forward</span>
-                        </a>
+                    </div>
+                    <div class="pt-4 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center gap-1.5 mb-2">
+                                <span class="swatch-dot active bg-ink"></span>
+                                <span class="swatch-dot bg-[#d30005]"></span>
+                            </div>
+                            <span class="text-xs text-mute font-medium uppercase">Market Analytics · Real-Time Dashboard</span>
+                            <h3 class="font-bold text-lg text-ink group-hover:text-charcoal transition-colors mt-0.5">IDXPulse</h3>
+                            <p class="text-sm text-charcoal mt-1 line-clamp-2">Stock market analytics platform providing real-time data visualization and performance metrics.</p>
+                        </div>
+                        <div class="pt-4 mt-2 flex items-center justify-between border-t border-hairline-soft">
+                            <span class="text-xs font-semibold text-success flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Active Deployment
+                            </span>
+                            <a href="https://idxpulse-six.vercel.app/" target="_blank" class="btn-primary text-xs py-2 px-4">
+                                Launch App ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 8. Category Spotlight / Technical Foundation -->
+        <section class="max-w-[1440px] mx-auto px-4 md:px-12 mb-20 relative z-10">
+            <div class="bg-soft-cloud border border-hairline p-8 md:p-12">
+                <div class="max-w-2xl mb-8">
+                    <span class="badge-promo mb-3 inline-block">ENGINEERING PILLARS</span>
+                    <h2 class="font-display-campaign text-4xl sm:text-5xl text-ink">SPECIALIZED CAPABILITIES</h2>
+                    <p class="text-charcoal text-sm sm:text-base mt-2">
+                        Rooted in modern software architecture, robust backends, and responsive user experiences.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Column 1 -->
+                    <div class="bg-canvas p-6 border border-hairline flex flex-col justify-between reveal-item">
+                        <div>
+                            <span class="font-display-campaign text-2xl text-ink mb-1 block">01 / BACKEND &amp; API</span>
+                            <h3 class="font-bold text-base text-ink mb-2">Enterprise-Grade Logic</h3>
+                            <p class="text-xs text-mute leading-relaxed">
+                                Expert in PHP (Laravel, CodeIgniter), C# (.NET), RESTful API design, Payment Gateways, and complex third-party system integrations.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-hairline-soft flex flex-wrap gap-1.5">
+                            <span class="badge-promo text-[10px]">Laravel</span>
+                            <span class="badge-promo text-[10px]">PHP 8+</span>
+                            <span class="badge-promo text-[10px]">PostgreSQL</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 2 -->
+                    <div class="bg-canvas p-6 border border-hairline flex flex-col justify-between reveal-item">
+                        <div>
+                            <span class="font-display-campaign text-2xl text-ink mb-1 block">02 / MODERN FRONTEND</span>
+                            <h3 class="font-bold text-base text-ink mb-2">Pixel-Perfect UI/UX</h3>
+                            <p class="text-xs text-mute leading-relaxed">
+                                Crafting clean, responsive interfaces with HTML5, CSS3, Tailwind CSS, JavaScript, and Flutter for smooth cross-platform delivery.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-hairline-soft flex flex-wrap gap-1.5">
+                            <span class="badge-promo text-[10px]">Tailwind</span>
+                            <span class="badge-promo text-[10px]">JavaScript</span>
+                            <span class="badge-promo text-[10px]">Flutter</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div class="bg-canvas p-6 border border-hairline flex flex-col justify-between reveal-item">
+                        <div>
+                            <span class="font-display-campaign text-2xl text-ink mb-1 block">03 / DATABASE &amp; ERP</span>
+                            <h3 class="font-bold text-base text-ink mb-2">Data Integrity &amp; Speed</h3>
+                            <p class="text-xs text-mute leading-relaxed">
+                                Experienced in PostgreSQL, SQL Server, MySQL, Epicor ERP custom workflows, query optimization, and reliable infrastructure.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-hairline-soft flex flex-wrap gap-1.5">
+                            <span class="badge-promo text-[10px]">SQL Server</span>
+                            <span class="badge-promo text-[10px]">Epicor ERP</span>
+                            <span class="badge-promo text-[10px]">Git</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- 9. Career Snapshot / Disclosure Accordion Rows -->
+        <section class="max-w-[1440px] mx-auto px-4 md:px-12 mb-20 relative z-10">
+            <div class="flex justify-between items-end mb-6 pb-4 border-b border-hairline">
+                <div>
+                    <span class="text-xs font-bold text-mute uppercase tracking-widest block mb-1">CAREER TIMELINE</span>
+                    <h2 class="font-display-campaign text-4xl text-ink">PROFESSIONAL EXPERIENCE</h2>
+                </div>
+                <a href="experience.html" class="text-xs font-semibold text-ink hover:underline">
+                    Full Timeline →
+                </a>
+            </div>
+
+            <div class="border-t border-hairline">
+                <!-- Role 1 -->
+                <div class="disclosure-row flex flex-col md:flex-row justify-between md:items-center gap-2 reveal-item">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h3 class="font-bold text-base text-ink">PT. Transformasi Data Digital</h3>
+                            <span class="badge-promo text-[10px]">PRESENT ROLE</span>
+                        </div>
+                        <p class="text-xs text-mute mt-0.5">Programmer · Web Applications &amp; Payment Gateway Integration</p>
+                    </div>
+                    <span class="text-xs font-medium text-charcoal">April 2025 — Present</span>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="disclosure-row flex flex-col md:flex-row justify-between md:items-center gap-2 reveal-item">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h3 class="font-bold text-base text-ink">CV. Cipta Solutindo Tech</h3>
+                            <span class="badge-promo text-[10px]">FULL-STACK</span>
+                        </div>
+                        <p class="text-xs text-mute mt-0.5">Junior Programmer · Laravel, CodeIgniter &amp; Flutter Backend Support</p>
+                    </div>
+                    <span class="text-xs font-medium text-charcoal">July 2023 — April 2025</span>
+                </div>
+
+                <!-- Role 3 -->
+                <div class="disclosure-row flex flex-col md:flex-row justify-between md:items-center gap-2 reveal-item">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h3 class="font-bold text-base text-ink">PT. Sinar Agung Selalu Sukses</h3>
+                            <span class="badge-promo text-[10px]">ENTERPRISE</span>
+                        </div>
+                        <p class="text-xs text-mute mt-0.5">Junior Programmer · Epicor ERP Customization &amp; C# Desktop Applications</p>
+                    </div>
+                    <span class="text-xs font-medium text-charcoal">June 2022 — June 2023</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Call to Action Banner -->
+        <section class="max-w-[1440px] mx-auto px-4 md:px-12 mb-20 relative z-10">
+            <div class="bg-ink text-white p-8 sm:p-12 md:p-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <span class="text-xs font-semibold text-stone uppercase tracking-widest block mb-2">READY TO COLLABORATE?</span>
+                    <h2 class="font-display-campaign text-4xl sm:text-5xl text-white">LET'S BUILD SOMETHING EXCEPTIONAL.</h2>
+                    <p class="text-stone text-sm max-w-lg mt-2">
+                        Whether you have an upcoming web project, system modernization, or team expansion in mind, let's connect.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="contact.html" class="btn-outline-on-image">
+                        Start Conversation
+                    </a>
+                    <button onclick="openResumeModal()" class="btn-secondary">
+                        View Resume
+                    </button>
+                </div>
+            </div>
+        </section>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="w-full bg-surface border-t border-surface-container mt-20">
-        <div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-lg w-full max-w-container-max mx-auto">
-            <div class="mb-6 md:mb-0">
-                <div class="text-on-surface font-headline-md mb-1 font-bold">Sayyid Syafiq</div>
-                <p class="font-label-md text-label-md text-on-surface-variant opacity-80">© 2026 Sayyid Syafiq Abdul Aziz. Built for deep work.</p>
+    <!-- 11. Footer -->
+    <footer class="bg-canvas border-t border-hairline pt-12 pb-8 px-4 md:px-12 text-mute text-xs relative z-10">
+        <div class="max-w-[1440px] mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <!-- Col 1 -->
+                <div>
+                    <h4 class="font-bold text-ink text-sm uppercase tracking-wider mb-4">Portfolio</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="projects.html" class="hover:text-ink transition-colors">All Projects</a></li>
+                        <li><a href="https://gerakvita.vercel.app" target="_blank" class="hover:text-ink transition-colors">GerakVita (Live)</a></li>
+                        <li><a href="https://dwitabinatu.vercel.app/" target="_blank" class="hover:text-ink transition-colors">Dwita Binatu (Live)</a></li>
+                        <li><a href="https://idxpulse-six.vercel.app/" target="_blank" class="hover:text-ink transition-colors">IDXPulse Analytics (Live)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-bold text-ink text-sm uppercase tracking-wider mb-4">Career &amp; Learning</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="experience.html" class="hover:text-ink transition-colors">Experience Timeline</a></li>
+                        <li><a href="education.html" class="hover:text-ink transition-colors">Universitas Terbuka (S1)</a></li>
+                        <li><a href="education.html" class="hover:text-ink transition-colors">Certificates &amp; Credentials</a></li>
+                        <li><a href="blog.html" class="hover:text-ink transition-colors">Learning Journal &amp; Notes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-bold text-ink text-sm uppercase tracking-wider mb-4">Technical Stack</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="skills.html" class="hover:text-ink transition-colors">PHP &amp; Laravel Ecosystem</a></li>
+                        <li><a href="skills.html" class="hover:text-ink transition-colors">Modern JavaScript &amp; Tailwind</a></li>
+                        <li><a href="skills.html" class="hover:text-ink transition-colors">PostgreSQL &amp; SQL Server</a></li>
+                        <li><a href="skills.html" class="hover:text-ink transition-colors">Flutter Mobile Apps</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="font-bold text-ink text-sm uppercase tracking-wider mb-4">Connect</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="mailto:sayyidsyafiq234@gmail.com" class="hover:text-ink transition-colors">sayyidsyafiq234@gmail.com</a></li>
+                        <li><a href="https://github.com/sayyidazizii" target="_blank" class="hover:text-ink transition-colors">GitHub Profile</a></li>
+                        <li><a href="https://linkedin.com/in/sayyidazizii" target="_blank" class="hover:text-ink transition-colors">LinkedIn Network</a></li>
+                        <li><a href="https://instagram.com/sayyidazizii" target="_blank" class="hover:text-ink transition-colors">Instagram</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="flex space-x-gutter">
-                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="https://github.com/sayyidazizii" target="_blank">Github</a>
-                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="https://linkedin.com/in/sayyidazizii" target="_blank">LinkedIn</a>
-                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="https://instagram.com/sayyidazizii" target="_blank">Instagram</a>
-                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="mailto:sayyidsyafiq234@gmail.com">Email</a>
+
+            <!-- Fine Print Row -->
+            <div class="border-t border-hairline-soft pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-stone">
+                <div class="flex items-center gap-3">
+                    <span class="text-ink font-semibold">Sayyid Syafiq Abdul Aziz</span>
+                    <span>·</span>
+                    <span>© 2026 All Rights Reserved</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span>Surakarta, ID</span>
+                    <span>·</span>
+                    <span>Engineered with Precision</span>
+                </div>
             </div>
         </div>
     </footer>
 
-
-
     <!-- Scroll To Top Button -->
-    <button id="scrollTopBtn" aria-label="Kembali ke atas">
-        <img src="assets/kunai.png" alt="Back to top" onerror="this.src='https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/navigation/default/24px.svg'">
+    <button id="scrollTopBtn" aria-label="Back to top">
+        <span class="material-symbols-outlined text-lg">arrow_upward</span>
     </button>
 
     <script src="js/script.js"></script>
