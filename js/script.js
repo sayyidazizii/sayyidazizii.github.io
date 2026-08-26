@@ -26,39 +26,43 @@ window.openResumeModal = function() {
     let modal = document.getElementById("resumeModal");
     if (!modal) {
         const modalHTML = `
-        <div id="resumeModal" class="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity">
-            <div class="bg-white text-ink w-full max-w-lg p-6 sm:p-8 relative border border-hairline shadow-2xl">
-                <button onclick="closeResumeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-soft-cloud flex items-center justify-center text-mute hover:text-ink transition-colors font-bold text-lg" aria-label="Close">✕</button>
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="badge-promo">VERIFIED PROFILE</span>
+        <div id="resumeModal" class="hidden">
+            <!-- Backdrop Overlay (Layer 1) -->
+            <div class="modal-backdrop-overlay" onclick="closeResumeModal()" aria-hidden="true"></div>
+
+            <!-- Centered Modal Card (Layer 2) -->
+            <div class="modal-card-box p-4 sm:p-6">
+                <button type="button" onclick="closeResumeModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-soft-cloud hover:bg-hairline flex items-center justify-center text-mute hover:text-ink transition-colors font-bold text-base cursor-pointer select-none" aria-label="Close">✕</button>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="badge-promo text-[10px]">VERIFIED PROFILE</span>
                 </div>
-                <h3 class="font-display-campaign text-3xl sm:text-4xl text-ink mb-1">SAYYID SYAFIQ</h3>
-                <p class="text-sm text-mute uppercase tracking-wider font-semibold mb-6">Programmer &amp; Web Developer</p>
+                <h3 class="font-display-campaign text-2xl sm:text-3xl text-ink leading-tight mb-0.5">SAYYID SYAFIQ</h3>
+                <p class="text-[11px] sm:text-xs text-mute uppercase tracking-wider font-semibold mb-3">Programmer &amp; Web Developer</p>
                 
-                <div class="space-y-4 text-sm text-charcoal border-t border-hairline pt-4 mb-6">
-                    <div class="flex justify-between py-1 border-b border-hairline-soft">
-                        <span class="text-mute">Location</span>
-                        <span class="font-medium text-ink">Karanganyar, Surakarta, ID</span>
+                <div class="space-y-2 text-xs sm:text-sm text-charcoal border-t border-hairline pt-3 mb-4">
+                    <div class="flex justify-between items-start py-1 border-b border-hairline-soft gap-2">
+                        <span class="text-mute shrink-0 font-medium">Location</span>
+                        <span class="font-semibold text-ink text-right break-words min-w-0">Surakarta, Indonesia</span>
                     </div>
-                    <div class="flex justify-between py-1 border-b border-hairline-soft">
-                        <span class="text-mute">Core Stack</span>
-                        <span class="font-medium text-ink">PHP, Laravel, JS, Flutter, PostgreSQL</span>
+                    <div class="flex justify-between items-start py-1 border-b border-hairline-soft gap-2">
+                        <span class="text-mute shrink-0 font-medium">Core Stack</span>
+                        <span class="font-semibold text-ink text-right break-words min-w-0">PHP 8, Laravel, Next.js, SQL</span>
                     </div>
-                    <div class="flex justify-between py-1 border-b border-hairline-soft">
-                        <span class="text-mute">Experience</span>
-                        <span class="font-medium text-ink">3+ Years Industry Experience</span>
+                    <div class="flex justify-between items-start py-1 border-b border-hairline-soft gap-2">
+                        <span class="text-mute shrink-0 font-medium">Experience</span>
+                        <span class="font-semibold text-ink text-right break-words min-w-0">3+ Years Industry</span>
                     </div>
-                    <div class="flex justify-between py-1 border-b border-hairline-soft">
-                        <span class="text-mute">Education</span>
-                        <span class="font-medium text-ink">Universitas Terbuka (S1 SI)</span>
+                    <div class="flex justify-between items-start py-1 border-b border-hairline-soft gap-2">
+                        <span class="text-mute shrink-0 font-medium">Education</span>
+                        <span class="font-semibold text-ink text-right break-words min-w-0">Universitas Terbuka (S1 SI)</span>
                     </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="mailto:sayyidsyafiq234@gmail.com?subject=Request%20CV%20Sayyid%20Syafiq" class="btn-primary flex-1 text-center py-3">
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <a href="mailto:sayyidsyafiq234@gmail.com?subject=Request%20CV%20Sayyid%20Syafiq" class="btn-primary w-full text-center py-2.5 text-xs sm:text-sm font-semibold">
                         Request Full CV (PDF)
                     </a>
-                    <a href="https://linkedin.com/in/sayyidazizii" target="_blank" class="btn-secondary flex-1 text-center py-3">
+                    <a href="https://linkedin.com/in/sayyidazizii" target="_blank" class="btn-secondary w-full text-center py-2.5 text-xs sm:text-sm font-semibold">
                         View LinkedIn
                     </a>
                 </div>
@@ -66,10 +70,12 @@ window.openResumeModal = function() {
         </div>`;
         document.body.insertAdjacentHTML('beforeend', modalHTML);
         modal = document.getElementById("resumeModal");
-    } else {
-        modal.classList.remove("hidden");
     }
-    document.body.style.overflow = "hidden";
+
+    if (modal) {
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+    }
 };
 
 window.closeResumeModal = function() {
@@ -79,6 +85,13 @@ window.closeResumeModal = function() {
         document.body.style.overflow = "";
     }
 };
+
+// Global Escape Key to close modal
+window.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        window.closeResumeModal();
+    }
+});
 
 // DOM Ready Initialization
 document.addEventListener('DOMContentLoaded', () => {
@@ -166,9 +179,8 @@ function initMobileNav() {
         }
     });
 }
-
 /* ==========================================================================
-   1. Interactive 3D Web Developer Scene (Three.js WebGL)
+   1. Interactive 3D Web Developer Laptop & Logic Mind Map (Three.js WebGL)
    ========================================================================== */
 function init3DDeveloperScene() {
     const canvas = document.getElementById('developer3DCanvas');
@@ -180,248 +192,700 @@ function init3DDeveloperScene() {
 
     // Scene, Camera, Renderer
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(0, 3, 14);
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 1000);
+    camera.position.set(0, 1.6, 12.0);
 
     const renderer = new THREE.WebGLRenderer({
         canvas: canvas,
         alpha: true,
-        antialias: true
+        antialias: true,
+        powerPreference: "high-performance"
     });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
 
-    // Lighting
+    // Studio Lighting
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
     scene.add(ambientLight);
 
-    const directionalLight1 = new THREE.DirectionalLight(0xffffff, 1.2);
-    directionalLight1.position.set(5, 12, 8);
-    scene.add(directionalLight1);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
+    keyLight.position.set(6, 12, 8);
+    scene.add(keyLight);
 
-    const pointLight = new THREE.PointLight(0x111111, 2, 20);
-    pointLight.position.set(-4, -2, 6);
-    scene.add(pointLight);
+    const rimLight = new THREE.DirectionalLight(0x90c0ff, 0.85);
+    rimLight.position.set(-6, 8, -6);
+    scene.add(rimLight);
 
-    // Master Group for 3D Developer Scene
+    const fillLight = new THREE.PointLight(0xfff0e6, 0.45, 30);
+    fillLight.position.set(0, -4, 6);
+    scene.add(fillLight);
+
+    // Master Group (Shifted higher up)
     const masterGroup = new THREE.Group();
     scene.add(masterGroup);
 
-    // --- A. 3D Developer Laptop Workstation ---
+    // Responsive Positioning System (Centered on all viewports, zero clipping, elevated & bold)
+    function updateLayoutResponsive() {
+        const w = window.innerWidth;
+        const isMobile = w < 768;
+        const isTablet = w >= 768 && w < 1024;
+
+        if (isMobile) {
+            masterGroup.position.set(0, 1.35, 0); // Elevated right up to hug the text snugly
+            masterGroup.scale.set(1.05, 1.05, 1.05);
+            camera.position.set(0, 1.25, 13.0);
+        } else if (isTablet) {
+            masterGroup.position.set(0, 0.9, 0); // Centered on tablet
+            masterGroup.scale.set(1.1, 1.1, 1.1);
+            camera.position.set(0, 1.2, 12.6);
+        } else {
+            masterGroup.position.set(0, 0.95, 0); // Centered within desktop canvas stage (no left clipping!)
+            masterGroup.scale.set(1.18, 1.18, 1.18);
+            camera.position.set(0, 1.2, 12.0);
+        }
+    }
+    updateLayoutResponsive();
+
+    // ==========================================================================
+    // A. 3D Developer Laptop (Foreground Layer)
+    // ==========================================================================
     const laptopGroup = new THREE.Group();
-
-    // Laptop Base
-    const baseGeo = new THREE.BoxGeometry(4.6, 0.2, 3.2);
-    const darkMetalMat = new THREE.MeshStandardMaterial({
-        color: 0x111111,
-        roughness: 0.2,
-        metalness: 0.8
-    });
-    const laptopBase = new THREE.Mesh(baseGeo, darkMetalMat);
-    laptopGroup.add(laptopBase);
-
-    // Trackpad
-    const trackpadGeo = new THREE.PlaneGeometry(1.4, 0.9);
-    const trackpadMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.4 });
-    const trackpad = new THREE.Mesh(trackpadGeo, trackpadMat);
-    trackpad.rotation.x = -Math.PI / 2;
-    trackpad.position.set(0, 0.11, 0.8);
-    laptopGroup.add(trackpad);
-
-    // Keyboard Area
-    const kbGeo = new THREE.PlaneGeometry(3.8, 1.4);
-    const kbMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.6 });
-    const keyboard = new THREE.Mesh(kbGeo, kbMat);
-    keyboard.rotation.x = -Math.PI / 2;
-    keyboard.position.set(0, 0.11, -0.4);
-    laptopGroup.add(keyboard);
-
-    // Laptop Screen Lid
-    const lidGroup = new THREE.Group();
-    lidGroup.position.set(0, 0.1, -1.6); // Hinge position
-
-    const lidGeo = new THREE.BoxGeometry(4.6, 3.0, 0.15);
-    const lidMesh = new THREE.Mesh(lidGeo, darkMetalMat);
-    lidMesh.position.set(0, 1.5, 0);
-    lidGroup.add(lidMesh);
-
-    // Code Screen Display Canvas Texture
-    const codeCanvas = document.createElement('canvas');
-    codeCanvas.width = 512;
-    codeCanvas.height = 340;
-    const ctx = codeCanvas.getContext('2d');
-
-    const codeTexture = new THREE.CanvasTexture(codeCanvas);
-    const screenMat = new THREE.MeshBasicMaterial({ map: codeTexture });
-    const screenGeo = new THREE.PlaneGeometry(4.3, 2.7);
-    const screenMesh = new THREE.Mesh(screenGeo, screenMat);
-    screenMesh.position.set(0, 1.5, 0.08);
-    lidGroup.add(screenMesh);
-
-    // Angle open lid
-    lidGroup.rotation.x = -0.22;
-    laptopGroup.add(lidGroup);
-
+    laptopGroup.scale.set(0.48, 0.48, 0.48);
+    laptopGroup.position.set(0, -1.05, 0.6); // Placed in foreground, elevated higher
     masterGroup.add(laptopGroup);
 
-    // --- B. Floating 3D Geometric Code & Architecture Tokens ---
-    const floatingElements = [];
+    const chassisMat = new THREE.MeshStandardMaterial({
+        color: 0x1b1c20,
+        roughness: 0.28,
+        metalness: 0.82
+    });
 
-    function createTechToken(geo, matColor, x, y, z, rotSpeed) {
-        const mat = new THREE.MeshStandardMaterial({
-            color: matColor,
-            wireframe: false,
-            roughness: 0.2,
-            metalness: 0.7
-        });
-        const wireMat = new THREE.MeshBasicMaterial({ color: 0x111111, wireframe: true });
-        
-        const mesh = new THREE.Mesh(geo, mat);
-        const wire = new THREE.Mesh(geo, wireMat);
-        mesh.add(wire);
-        mesh.position.set(x, y, z);
-        masterGroup.add(mesh);
+    const darkBezelMat = new THREE.MeshStandardMaterial({
+        color: 0x090a0c,
+        roughness: 0.5,
+        metalness: 0.2
+    });
 
-        floatingElements.push({
-            mesh: mesh,
-            initialY: y,
-            rotSpeed: rotSpeed,
-            floatSpeed: 0.8 + Math.random() * 0.8,
-            offset: Math.random() * Math.PI * 2
+    // 1. Laptop Base Body
+    const baseGeo = new THREE.BoxGeometry(5.4, 0.24, 3.7);
+    const laptopBase = new THREE.Mesh(baseGeo, chassisMat);
+    laptopBase.position.y = -0.12;
+    laptopGroup.add(laptopBase);
+
+    // Front Notch / Opener indent
+    const notchGeo = new THREE.BoxGeometry(1.4, 0.06, 0.08);
+    const notchMat = new THREE.MeshStandardMaterial({ color: 0x101114, roughness: 0.5 });
+    const notch = new THREE.Mesh(notchGeo, notchMat);
+    notch.position.set(0, -0.05, 1.85);
+    laptopGroup.add(notch);
+
+    // Keyboard Deck Recess
+    const deckGeo = new THREE.PlaneGeometry(4.8, 2.15);
+    const deckMat = new THREE.MeshStandardMaterial({ color: 0x121316, roughness: 0.6, metalness: 0.3 });
+    const keyboardDeck = new THREE.Mesh(deckGeo, deckMat);
+    keyboardDeck.rotation.x = -Math.PI / 2;
+    keyboardDeck.position.set(0, 0.005, -0.52);
+    laptopGroup.add(keyboardDeck);
+
+    // Procedural Chiclet Keyboard Texture
+    const kbCanvas = document.createElement('canvas');
+    kbCanvas.width = 1024;
+    kbCanvas.height = 460;
+    const kbCtx = kbCanvas.getContext('2d');
+
+    function drawKeyboardTexture() {
+        kbCtx.fillStyle = '#111215';
+        kbCtx.fillRect(0, 0, kbCanvas.width, kbCanvas.height);
+
+        const rows = [
+            ['esc', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', '⚡'],
+            ['~', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'delete'],
+            ['tab', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', '\\'],
+            ['caps', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", 'return'],
+            ['shift', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '<', '>', '?', 'shift'],
+            ['fn', 'ctrl', 'opt', 'cmd', '      SPACEBAR      ', 'cmd', 'opt', '◀', '▲', '▼', '▶']
+        ];
+
+        const rowHeights = [45, 65, 65, 65, 65, 65];
+        let currentY = 15;
+
+        rows.forEach((row, rIdx) => {
+            const h = rowHeights[rIdx];
+            const gap = 8;
+            const totalGaps = (row.length - 1) * gap;
+            const availableWidth = kbCanvas.width - 30 - totalGaps;
+
+            let colWeights = [];
+            if (rIdx === 5) {
+                colWeights = [1, 1, 1, 1.25, 5.5, 1.25, 1, 0.9, 0.9, 0.9, 0.9];
+            } else if (rIdx === 4) {
+                colWeights = [1.8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.2];
+            } else if (rIdx === 3) {
+                colWeights = [1.6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.9];
+            } else if (rIdx === 2) {
+                colWeights = [1.4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.4];
+            } else if (rIdx === 1) {
+                colWeights = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.8];
+            } else {
+                colWeights = new Array(row.length).fill(1);
+            }
+
+            const totalWeight = colWeights.reduce((a, b) => a + b, 0);
+            let currentX = 15;
+
+            row.forEach((key, kIdx) => {
+                const w = (colWeights[kIdx] / totalWeight) * availableWidth;
+                
+                kbCtx.fillStyle = '#1c1d22';
+                kbCtx.beginPath();
+                if (typeof kbCtx.roundRect === 'function') {
+                    kbCtx.roundRect(currentX, currentY, w, h, 6);
+                } else {
+                    kbCtx.rect(currentX, currentY, w, h);
+                }
+                kbCtx.fill();
+
+                kbCtx.strokeStyle = '#2d2e36';
+                kbCtx.lineWidth = 1.5;
+                kbCtx.stroke();
+
+                kbCtx.fillStyle = '#c8cad2';
+                kbCtx.font = rIdx === 0 ? 'bold 15px -apple-system, sans-serif' : 'bold 18px -apple-system, sans-serif';
+                kbCtx.textAlign = 'center';
+                kbCtx.textBaseline = 'middle';
+                kbCtx.fillText(key, currentX + w / 2, currentY + h / 2);
+
+                currentX += w + gap;
+            });
+
+            currentY += h + gap;
         });
     }
 
-    // Token 1: Octahedron
-    createTechToken(new THREE.OctahedronGeometry(0.85, 0), 0xf0f0f0, -3.8, 2.8, 1.2, { x: 0.015, y: 0.02, z: 0.01 });
+    drawKeyboardTexture();
 
-    // Token 2: Icosahedron
-    createTechToken(new THREE.IcosahedronGeometry(0.7, 0), 0x111111, 3.8, 2.4, 0.5, { x: 0.01, y: 0.018, z: 0.012 });
+    const kbTexture = new THREE.CanvasTexture(kbCanvas);
+    const kbMeshMat = new THREE.MeshStandardMaterial({
+        map: kbTexture,
+        roughness: 0.45,
+        metalness: 0.2
+    });
+    const kbMesh = new THREE.Mesh(new THREE.PlaneGeometry(4.7, 2.05), kbMeshMat);
+    kbMesh.rotation.x = -Math.PI / 2;
+    kbMesh.position.set(0, 0.008, -0.52);
+    laptopGroup.add(kbMesh);
 
-    // Token 3: Torus Ring
-    createTechToken(new THREE.TorusGeometry(0.75, 0.2, 16, 32), 0xe0e0e0, -3.2, -1.2, 2.2, { x: 0.02, y: 0.015, z: 0 });
+    // Large Glass Trackpad
+    const trackpadGeo = new THREE.PlaneGeometry(1.9, 1.25);
+    const trackpadMat = new THREE.MeshStandardMaterial({
+        color: 0x222328,
+        roughness: 0.25,
+        metalness: 0.65
+    });
+    const trackpad = new THREE.Mesh(trackpadGeo, trackpadMat);
+    trackpad.rotation.x = -Math.PI / 2;
+    trackpad.position.set(0, 0.006, 0.95);
+    laptopGroup.add(trackpad);
 
-    // Token 4: Box / Data Block
-    createTechToken(new THREE.BoxGeometry(0.9, 0.9, 0.9), 0x333333, 3.4, -1.0, 1.8, { x: 0.012, y: 0.012, z: 0.02 });
+    const trackpadBorderGeo = new THREE.EdgesGeometry(trackpadGeo);
+    const trackpadBorderMat = new THREE.LineBasicMaterial({ color: 0x383a44 });
+    const trackpadBorder = new THREE.LineSegments(trackpadBorderGeo, trackpadBorderMat);
+    trackpadBorder.rotation.x = -Math.PI / 2;
+    trackpadBorder.position.set(0, 0.007, 0.95);
+    laptopGroup.add(trackpadBorder);
 
-    // --- C. Orbital Wireframe Rings Around Workspace ---
-    const ring1Geo = new THREE.TorusGeometry(5.2, 0.025, 16, 100);
-    const ring1Mat = new THREE.MeshBasicMaterial({ color: 0x999999, transparent: true, opacity: 0.4 });
-    const orbitRing1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    orbitRing1.rotation.x = Math.PI / 3;
-    masterGroup.add(orbitRing1);
+    // Dual Speaker Perforations
+    const speakerGeo = new THREE.PlaneGeometry(0.16, 1.9);
+    const speakerMat = new THREE.MeshBasicMaterial({ color: 0x0f1013 });
+    const leftSpeaker = new THREE.Mesh(speakerGeo, speakerMat);
+    leftSpeaker.rotation.x = -Math.PI / 2;
+    leftSpeaker.position.set(-2.55, 0.006, -0.52);
+    laptopGroup.add(leftSpeaker);
 
-    const ring2Geo = new THREE.TorusGeometry(4.4, 0.02, 16, 100);
-    const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x111111, transparent: true, opacity: 0.35 });
-    const orbitRing2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    orbitRing2.rotation.x = -Math.PI / 4;
-    orbitRing2.rotation.y = Math.PI / 6;
-    masterGroup.add(orbitRing2);
+    const rightSpeaker = leftSpeaker.clone();
+    rightSpeaker.position.x = 2.55;
+    laptopGroup.add(rightSpeaker);
 
-    // --- D. Particle Galaxy ---
-    const particlesCount = 120;
-    const particleGeo = new THREE.BufferGeometry();
-    const posArray = new Float32Array(particlesCount * 3);
+    // 2. Screen Lid Assembly
+    const lidGroup = new THREE.Group();
+    lidGroup.position.set(0, 0, -1.85);
 
-    for (let i = 0; i < particlesCount * 3; i += 3) {
-        posArray[i] = (Math.random() - 0.5) * 16;
-        posArray[i + 1] = (Math.random() - 0.5) * 12;
-        posArray[i + 2] = (Math.random() - 0.5) * 14;
-    }
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    const particleMat = new THREE.PointsMaterial({
-        size: 0.08,
-        color: 0x111111,
+    const hingeGeo = new THREE.CylinderGeometry(0.09, 0.09, 5.0, 24);
+    const hingeMat = new THREE.MeshStandardMaterial({ color: 0x141518, roughness: 0.3, metalness: 0.9 });
+    const hinge = new THREE.Mesh(hingeGeo, hingeMat);
+    hinge.rotation.z = Math.PI / 2;
+    hinge.position.set(0, 0.02, 0);
+    lidGroup.add(hinge);
+
+    const lidGeo = new THREE.BoxGeometry(5.4, 3.55, 0.14);
+    const lidMesh = new THREE.Mesh(lidGeo, chassisMat);
+    lidMesh.position.set(0, 1.77, 0);
+    lidGroup.add(lidMesh);
+
+    const bezelGeo = new THREE.PlaneGeometry(5.2, 3.35);
+    const screenBezel = new THREE.Mesh(bezelGeo, darkBezelMat);
+    screenBezel.position.set(0, 1.77, 0.075);
+    lidGroup.add(screenBezel);
+
+    const camDot = new THREE.Mesh(
+        new THREE.CircleGeometry(0.028, 16),
+        new THREE.MeshBasicMaterial({ color: 0x152238 })
+    );
+    camDot.position.set(0, 3.36, 0.078);
+    lidGroup.add(camDot);
+
+    const ledDot = new THREE.Mesh(
+        new THREE.CircleGeometry(0.012, 16),
+        new THREE.MeshBasicMaterial({ color: 0x10b981 })
+    );
+    ledDot.position.set(0.07, 3.36, 0.078);
+    lidGroup.add(ledDot);
+
+    // High-Resolution Code Screen
+    const screenCanvas = document.createElement('canvas');
+    screenCanvas.width = 1024;
+    screenCanvas.height = 660;
+    const ctx = screenCanvas.getContext('2d');
+
+    const screenTexture = new THREE.CanvasTexture(screenCanvas);
+    screenTexture.minFilter = THREE.LinearFilter;
+    screenTexture.magFilter = THREE.LinearFilter;
+
+    const screenMat = new THREE.MeshBasicMaterial({ map: screenTexture });
+    const screenGeo = new THREE.PlaneGeometry(4.95, 3.12);
+    const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+    screenMesh.position.set(0, 1.76, 0.077);
+    lidGroup.add(screenMesh);
+
+    lidGroup.rotation.x = -0.28;
+    laptopGroup.add(lidGroup);
+
+    // 3. Contact Shadow Beneath Laptop
+    const shadowCanvas = document.createElement('canvas');
+    shadowCanvas.width = 512;
+    shadowCanvas.height = 512;
+    const sCtx = shadowCanvas.getContext('2d');
+    const grad = sCtx.createRadialGradient(256, 256, 10, 256, 256, 240);
+    grad.addColorStop(0, 'rgba(0, 0, 0, 0.45)');
+    grad.addColorStop(0.35, 'rgba(0, 0, 0, 0.25)');
+    grad.addColorStop(0.7, 'rgba(0, 0, 0, 0.08)');
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    sCtx.fillStyle = grad;
+    sCtx.fillRect(0, 0, 512, 512);
+
+    const shadowTexture = new THREE.CanvasTexture(shadowCanvas);
+    const shadowGeo = new THREE.PlaneGeometry(8.5, 6.2);
+    const shadowMat = new THREE.MeshBasicMaterial({
+        map: shadowTexture,
         transparent: true,
-        opacity: 0.5
+        opacity: 0.45,
+        depthWrite: false
     });
-    const particlesMesh = new THREE.Points(particleGeo, particleMat);
-    scene.add(particlesMesh);
+    const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
+    shadowMesh.rotation.x = -Math.PI / 2;
+    shadowMesh.position.y = -0.26;
+    shadowMesh.position.z = -0.2;
+    laptopGroup.add(shadowMesh);
 
-    // --- Mouse Parallax ---
-    let targetRotX = 0.2;
-    let targetRotY = -0.3;
+    // ==========================================================================
+    // B. Central PRD Atom & Clustered Mind Map (Foreground Layer - In Front of Screen)
+    // ==========================================================================
+    const mindMapGroup = new THREE.Group();
+    mindMapGroup.position.set(0, -0.15, 1.45); // Placed directly in FRONT of the laptop screen
+    masterGroup.add(mindMapGroup);
 
-    window.addEventListener('mousemove', (e) => {
-        const normX = (e.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
-        const normY = (e.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
-        targetRotY = normX * 0.55 - 0.2;
-        targetRotX = -normY * 0.35 + 0.15;
+    // --- 1. Central PRD Atom Hub (Monochrome Slate / Silver Theme) ---
+    const atomGroup = new THREE.Group();
+    atomGroup.position.set(0, 0.95, 0); // Exact center in front of screen
+    mindMapGroup.add(atomGroup);
+
+    // PRD Nucleus Core Badge (Circular high-res canvas disc)
+    const prdCanvas = document.createElement('canvas');
+    prdCanvas.width = 256;
+    prdCanvas.height = 256;
+    const pCtx = prdCanvas.getContext('2d');
+
+    pCtx.fillStyle = '#0f131a';
+    pCtx.beginPath();
+    pCtx.arc(128, 128, 116, 0, Math.PI * 2);
+    pCtx.fill();
+
+    pCtx.strokeStyle = '#64748b';
+    pCtx.lineWidth = 6;
+    pCtx.stroke();
+
+    pCtx.fillStyle = 'rgba(100, 116, 139, 0.18)';
+    pCtx.beginPath();
+    pCtx.arc(128, 128, 98, 0, Math.PI * 2);
+    pCtx.fill();
+
+    // Central Icon & Text
+    pCtx.textAlign = 'center';
+    pCtx.textBaseline = 'middle';
+    pCtx.fillStyle = '#ffffff';
+    pCtx.font = '900 46px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    pCtx.fillText('PRD', 128, 114);
+
+    pCtx.fillStyle = '#cbd5e1';
+    pCtx.font = 'bold 15px "JetBrains Mono", monospace';
+    pCtx.fillText('PRODUCT CORE', 128, 160);
+
+    const prdTexture = new THREE.CanvasTexture(prdCanvas);
+    prdTexture.minFilter = THREE.LinearFilter;
+    const prdCoreMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.95, 0.95),
+        new THREE.MeshBasicMaterial({ map: prdTexture, transparent: true, side: THREE.DoubleSide })
+    );
+    atomGroup.add(prdCoreMesh);
+
+    // 3 Orbital Atom Electron Rings (Monochrome Slate / Chrome)
+    const orbitRingMat = new THREE.MeshBasicMaterial({
+        color: 0x94a3b8,
+        transparent: true,
+        opacity: 0.65
     });
 
-    window.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 0) {
-            const touch = e.touches[0];
-            const normX = (touch.clientX - window.innerWidth / 2) / (window.innerWidth / 2);
-            const normY = (touch.clientY - window.innerHeight / 2) / (window.innerHeight / 2);
-            targetRotY = normX * 0.4 - 0.2;
-            targetRotX = -normY * 0.25 + 0.15;
+    const ringRadius = 0.8;
+    const ringThickness = 0.012;
+
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(ringRadius, ringThickness, 16, 64), orbitRingMat);
+    ring1.rotation.x = Math.PI / 3;
+    atomGroup.add(ring1);
+
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(ringRadius, ringThickness, 16, 64), orbitRingMat);
+    ring2.rotation.y = Math.PI / 3;
+    ring2.rotation.x = -Math.PI / 6;
+    atomGroup.add(ring2);
+
+    const ring3 = new THREE.Mesh(new THREE.TorusGeometry(ringRadius, ringThickness, 16, 64), orbitRingMat);
+    ring3.rotation.x = -Math.PI / 3;
+    ring3.rotation.z = Math.PI / 4;
+    atomGroup.add(ring3);
+
+    // 3 Orbiting Electron Spheres (Bright Silver / White)
+    const electronMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+    const electronGeo = new THREE.SphereGeometry(0.042, 12, 12);
+
+    const electron1 = new THREE.Mesh(electronGeo, electronMat);
+    atomGroup.add(electron1);
+
+    const electron2 = new THREE.Mesh(electronGeo, electronMat);
+    atomGroup.add(electron2);
+
+    const electron3 = new THREE.Mesh(electronGeo, electronMat);
+    atomGroup.add(electron3);
+
+    // --- 2. Satellite Mind Map Nodes (Monochrome Theme Matching Website) ---
+    const mindMapNodes = [];
+
+    function createMindMapCard(config) {
+        const { icon, title, subtitle, tag, x, y, z, w = 1.48, h = 0.56 } = config;
+        
+        const cardCanvas = document.createElement('canvas');
+        cardCanvas.width = 440;
+        cardCanvas.height = 168;
+        const cCtx = cardCanvas.getContext('2d');
+
+        // Draw Card Background
+        cCtx.fillStyle = 'rgba(15, 19, 26, 0.96)';
+        cCtx.beginPath();
+        if (typeof cCtx.roundRect === 'function') {
+            cCtx.roundRect(6, 6, cardCanvas.width - 12, cardCanvas.height - 12, 14);
+        } else {
+            cCtx.rect(6, 6, cardCanvas.width - 12, cardCanvas.height - 12);
         }
-    }, { passive: true });
+        cCtx.fill();
 
-    // Animated Code typing loop
+        // Sleek Slate Border
+        cCtx.strokeStyle = '#334155';
+        cCtx.lineWidth = 3;
+        cCtx.stroke();
+
+        // Icon Circle on left
+        cCtx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        cCtx.beginPath();
+        cCtx.arc(36, 38, 16, 0, Math.PI * 2);
+        cCtx.fill();
+        cCtx.strokeStyle = '#475569';
+        cCtx.lineWidth = 1.5;
+        cCtx.stroke();
+
+        // Emoji Icon
+        cCtx.font = '18px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.textBaseline = 'middle';
+        cCtx.fillText(icon, 36, 38);
+
+        // Tag pill on right
+        cCtx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+        cCtx.beginPath();
+        if (typeof cCtx.roundRect === 'function') {
+            cCtx.roundRect(cardCanvas.width - 116, 20, 98, 28, 6);
+        } else {
+            cCtx.rect(cardCanvas.width - 116, 20, 98, 28);
+        }
+        cCtx.fill();
+        cCtx.strokeStyle = '#475569';
+        cCtx.lineWidth = 1.2;
+        cCtx.stroke();
+
+        cCtx.fillStyle = '#cbd5e1';
+        cCtx.font = 'bold 12px "JetBrains Mono", monospace';
+        cCtx.textAlign = 'center';
+        cCtx.fillText(tag, cardCanvas.width - 67, 39);
+
+        // Title
+        cCtx.textAlign = 'left';
+        cCtx.fillStyle = '#ffffff';
+        cCtx.font = 'bold 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        cCtx.fillText(title, 64, 42);
+
+        // Divider Line
+        cCtx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+        cCtx.lineWidth = 1.2;
+        cCtx.beginPath();
+        cCtx.moveTo(20, 66);
+        cCtx.lineTo(cardCanvas.width - 20, 66);
+        cCtx.stroke();
+
+        // Subtitle / Tech Stack
+        cCtx.fillStyle = '#94a3b8';
+        cCtx.font = '17px "JetBrains Mono", monospace';
+        cCtx.fillText(subtitle, 22, 104);
+
+        // Status indicator
+        cCtx.fillStyle = '#64748b';
+        cCtx.font = '14px "JetBrains Mono", monospace';
+        cCtx.fillText('● SYSTEM PIPELINE', 22, 138);
+
+        const cardTexture = new THREE.CanvasTexture(cardCanvas);
+        cardTexture.minFilter = THREE.LinearFilter;
+
+        const cardGeo = new THREE.PlaneGeometry(w, h);
+        const cardMat = new THREE.MeshBasicMaterial({
+            map: cardTexture,
+            transparent: true,
+            opacity: 0.96,
+            side: THREE.DoubleSide
+        });
+        const cardMesh = new THREE.Mesh(cardGeo, cardMat);
+        cardMesh.position.set(x, y, z);
+        mindMapGroup.add(cardMesh);
+
+        const nodeData = {
+            mesh: cardMesh,
+            baseX: x,
+            baseY: y,
+            baseZ: z,
+            offset: Math.random() * Math.PI * 2,
+            floatSpeed: 1.2 + Math.random() * 0.6
+        };
+        mindMapNodes.push(nodeData);
+        return nodeData;
+    }
+
+    // Satellite Nodes Clustered in Front of Laptop Screen (Monochrome)
+    const nFrontend = createMindMapCard({
+        icon: '🎨',
+        title: 'Frontend',
+        subtitle: 'Next.js · Tailwind',
+        tag: 'UI / CLIENT',
+        x: -1.65, y: 1.62, z: 0.1,
+        w: 1.48, h: 0.56
+    });
+
+    const nBackend = createMindMapCard({
+        icon: '⚙️',
+        title: 'Backend',
+        subtitle: 'PHP 8.3 · Laravel',
+        tag: 'API / LOGIC',
+        x: 1.65, y: 1.62, z: 0.1,
+        w: 1.48, h: 0.56
+    });
+
+    const nDatabase = createMindMapCard({
+        icon: '🗄️',
+        title: 'Database',
+        subtitle: 'PostgreSQL · SQL',
+        tag: 'DATA / ACID',
+        x: -1.55, y: 0.32, z: 0.15,
+        w: 1.48, h: 0.56
+    });
+
+    const nAiAgent = createMindMapCard({
+        icon: '🤖',
+        title: 'AI Agent',
+        subtitle: 'LLM · Automation',
+        tag: 'AI / AGENT',
+        x: 1.55, y: 0.32, z: 0.15,
+        w: 1.48, h: 0.56
+    });
+
+    // ==========================================================================
+    // Curved Rope Cables Radiating from PRD Atom (Monochrome Slate Theme)
+    // ==========================================================================
+    const cablesGroup = new THREE.Group();
+    mindMapGroup.add(cablesGroup);
+
+    const cableList = [];
+    const pulses = [];
+
+    function addCurvedCable(pStart, pEnd, sag = 0.25, color = 0x64748b, opacity = 0.45) {
+        const midX = (pStart.x + pEnd.x) / 2;
+        const midY = Math.min(pStart.y, pEnd.y) - sag;
+        const midZ = (pStart.z + pEnd.z) / 2 - 0.15;
+        const controlPoint = new THREE.Vector3(midX, midY, midZ);
+
+        const curve = new THREE.QuadraticBezierCurve3(
+            new THREE.Vector3(pStart.x, pStart.y, pStart.z),
+            controlPoint,
+            new THREE.Vector3(pEnd.x, pEnd.y, pEnd.z)
+        );
+
+        const points = curve.getPoints(36);
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+        const lineMat = new THREE.LineBasicMaterial({
+            color: color,
+            transparent: true,
+            opacity: opacity
+        });
+        const cableMesh = new THREE.Line(lineGeo, lineMat);
+        cablesGroup.add(cableMesh);
+
+        // Animated Data Pulse along this curved cable (Silver / White Glow)
+        const pulseGeo = new THREE.SphereGeometry(0.042, 8, 8);
+        const pulseMat = new THREE.MeshBasicMaterial({ color: 0xf1f5f9 });
+        const pulseMesh = new THREE.Mesh(pulseGeo, pulseMat);
+        mindMapGroup.add(pulseMesh);
+
+        pulses.push({
+            mesh: pulseMesh,
+            curve: curve,
+            progress: Math.random(),
+            speed: 0.008 + Math.random() * 0.006
+        });
+
+        cableList.push({ mesh: cableMesh, curve: curve });
+    }
+
+    const prdPos = { x: 0, y: 0.95, z: 0 };
+
+    // Connect Central PRD Atom to each satellite node (Monochrome Slate / Gray)
+    addCurvedCable(prdPos, { x: nFrontend.baseX, y: nFrontend.baseY - 0.28, z: nFrontend.baseZ }, 0.18, 0x64748b, 0.45);
+    addCurvedCable(prdPos, { x: nBackend.baseX, y: nBackend.baseY - 0.28, z: nBackend.baseZ }, 0.18, 0x64748b, 0.45);
+    addCurvedCable(prdPos, { x: nDatabase.baseX, y: nDatabase.baseY + 0.28, z: nDatabase.baseZ }, 0.18, 0x64748b, 0.45);
+    addCurvedCable(prdPos, { x: nAiAgent.baseX, y: nAiAgent.baseY + 0.28, z: nAiAgent.baseZ }, 0.18, 0x64748b, 0.45);
+
+    // Cross-connecting satellite cables (Monochrome)
+    addCurvedCable({ x: nFrontend.baseX + 0.7, y: nFrontend.baseY, z: nFrontend.baseZ }, { x: nBackend.baseX - 0.7, y: nBackend.baseY, z: nBackend.baseZ }, 0.3, 0x475569, 0.35);
+    addCurvedCable({ x: nFrontend.baseX, y: nFrontend.baseY - 0.28, z: nFrontend.baseZ }, { x: nDatabase.baseX, y: nDatabase.baseY + 0.28, z: nDatabase.baseZ }, 0.22, 0x475569, 0.35);
+    addCurvedCable({ x: nBackend.baseX, y: nBackend.baseY - 0.28, z: nBackend.baseZ }, { x: nAiAgent.baseX, y: nAiAgent.baseY + 0.28, z: nAiAgent.baseZ }, 0.22, 0x475569, 0.35);
+    addCurvedCable({ x: nDatabase.baseX + 0.7, y: nDatabase.baseY, z: nDatabase.baseZ }, { x: nAiAgent.baseX - 0.7, y: nAiAgent.baseY, z: nAiAgent.baseZ }, 0.28, 0x475569, 0.35);
+
+    // ==========================================================================
+    // C. Animated Code Typing Screen
+    // ==========================================================================
     const codeLines = [
-        "const developer = new WebDeveloper({",
-        "  name: 'Sayyid Syafiq',",
-        "  stack: ['PHP 8', 'Laravel', 'JS'],",
-        "  database: ['PostgreSQL', 'SQL Server'],",
-        "  status: 'ACTIVE_DEVELOPMENT',",
-        "  performance: 100",
-        "});",
+        "<?php",
+        "namespace App\\Core\\Architecture;",
         "",
-        "developer.buildArchitectures();",
-        "developer.optimizeSpeed({ uptime: '99.9%' });",
-        "// High Performance Code System"
+        "class PRDSystemArchitecture implements CoreContract {",
+        "    public string $prd       = 'Product Requirements Specification';",
+        "    public array  $modules   = ['Frontend', 'Backend', 'Database', 'AI Agent'];",
+        "    public string $stack     = 'Next.js · PHP 8.3 · PostgreSQL · LLM';",
+        "",
+        "    public function buildProduct(): ProductResult {",
+        "        return new ProductResult(",
+        "            status: 'PRD_ALIGNED',",
+        "            performance: 100,",
+        "            aiAssisted: true",
+        "        );",
+        "    }",
+        "}"
     ];
+
     let lineIndex = 0;
     let charIndex = 0;
     let lastCodeUpdate = 0;
 
     function updateCodeScreen(time) {
-        if (time - lastCodeUpdate > 45) {
+        if (time - lastCodeUpdate > 38) {
             lastCodeUpdate = time;
-            ctx.fillStyle = '#0e0e0e';
-            ctx.fillRect(0, 0, codeCanvas.width, codeCanvas.height);
 
-            // Screen Header
-            ctx.fillStyle = '#1c1c1c';
-            ctx.fillRect(0, 0, codeCanvas.width, 28);
+            ctx.fillStyle = '#0d1117';
+            ctx.fillRect(0, 0, screenCanvas.width, screenCanvas.height);
+
+            // Title Bar
+            ctx.fillStyle = '#161b22';
+            ctx.fillRect(0, 0, screenCanvas.width, 42);
+
+            // macOS Window Controls
             ctx.fillStyle = '#ff5f56';
-            ctx.beginPath(); ctx.arc(16, 14, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(24, 21, 6.5, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#ffbd2e';
-            ctx.beginPath(); ctx.arc(32, 14, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(44, 21, 6.5, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#27c93f';
-            ctx.beginPath(); ctx.arc(48, 14, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(64, 21, 6.5, 0, Math.PI * 2); ctx.fill();
+
+            // Tabs
+            ctx.fillStyle = '#0d1117';
+            ctx.fillRect(90, 6, 210, 36);
+            ctx.fillStyle = '#e6edf3';
+            ctx.font = 'bold 13px -apple-system, sans-serif';
+            ctx.fillText('⚡ PRD-Architecture.php', 105, 28);
+
+            ctx.fillStyle = '#8b949e';
+            ctx.font = '13px -apple-system, sans-serif';
+            ctx.fillText('Frontend.tsx', 330, 28);
+            ctx.fillText('AiAgent.py', 450, 28);
+
+            // Gutter
+            ctx.fillStyle = '#0d1117';
+            ctx.fillRect(0, 42, 54, screenCanvas.height - 76);
 
             // Code lines
-            ctx.font = '14px "JetBrains Mono", monospace';
-            let currentY = 54;
+            ctx.font = '15px "JetBrains Mono", "Fira Code", monospace';
+            let currentY = 74;
 
             for (let i = 0; i <= lineIndex && i < codeLines.length; i++) {
+                ctx.fillStyle = '#484f58';
+                ctx.fillText((i + 1 < 10 ? '0' : '') + (i + 1), 16, currentY);
+
                 let text = codeLines[i];
                 if (i === lineIndex) {
                     text = text.substring(0, charIndex);
                 }
 
-                if (text.includes('const') || text.includes('new') || text.includes('return')) {
-                    ctx.fillStyle = '#beaffd';
+                if (text.startsWith('<?php') || text.includes('namespace') || text.includes('class') || text.includes('implements') || text.includes('public') || text.includes('function') || text.includes('return') || text.includes('new')) {
+                    ctx.fillStyle = '#d2a8ff';
                 } else if (text.includes('//')) {
-                    ctx.fillStyle = '#707072';
+                    ctx.fillStyle = '#8b949e';
                 } else if (text.includes("'")) {
-                    ctx.fillStyle = '#1eaa52';
+                    ctx.fillStyle = '#7ee787';
+                } else if (text.includes('$')) {
+                    ctx.fillStyle = '#79c0ff';
+                } else if (text.includes('PRD') || text.includes('ProductResult') || text.includes('CoreContract')) {
+                    ctx.fillStyle = '#ffa657';
                 } else {
-                    ctx.fillStyle = '#e5e5e5';
+                    ctx.fillStyle = '#e6edf3';
                 }
-                ctx.fillText(text, 20, currentY);
-                currentY += 22;
+
+                ctx.fillText(text, 68, currentY);
+                currentY += 28;
             }
 
-            // Cursor blink
-            if (Math.floor(time / 400) % 2 === 0) {
-                ctx.fillStyle = '#ffffff';
-                const textWidth = ctx.measureText(codeLines[lineIndex] ? codeLines[lineIndex].substring(0, charIndex) : '').width;
-                ctx.fillRect(22 + textWidth, currentY - 36, 8, 14);
+            if (Math.floor(time / 450) % 2 === 0) {
+                ctx.fillStyle = '#58a6ff';
+                const currentLineStr = codeLines[lineIndex] ? codeLines[lineIndex].substring(0, charIndex) : '';
+                const textWidth = ctx.measureText(currentLineStr).width;
+                ctx.fillRect(69 + textWidth, currentY - 48, 9, 18);
             }
+
+            ctx.fillStyle = '#161b22';
+            ctx.fillRect(0, screenCanvas.height - 34, screenCanvas.width, 34);
+            ctx.fillStyle = '#8b949e';
+            ctx.font = '12px -apple-system, sans-serif';
+            ctx.fillText('UTF-8   |   PHP 8.3 & Next.js   |   PRD Centered ✓   |   AI-Powered Full-Stack', 20, screenCanvas.height - 13);
 
             charIndex++;
             if (lineIndex < codeLines.length && charIndex > codeLines[lineIndex].length + 4) {
@@ -432,12 +896,75 @@ function init3DDeveloperScene() {
                 }
             }
 
-            codeTexture.needsUpdate = true;
+            screenTexture.needsUpdate = true;
         }
     }
 
+    // ==========================================================================
+    // D. Interactive Mouse & Touch Drag Rotation System
+    // ==========================================================================
+    let isDragging = false;
+    let prevPointer = { x: 0, y: 0 };
+    let currentRotY = -0.35;
+    let currentRotX = 0.16;
+    let targetRotY = -0.35;
+    let targetRotX = 0.16;
+    let velY = 0;
+    let velX = 0;
+
+    function getPointerPos(e) {
+        if (e.touches && e.touches.length > 0) {
+            return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+        return { x: e.clientX, y: e.clientY };
+    }
+
+    function onPointerDown(e) {
+        isDragging = true;
+        const pos = getPointerPos(e);
+        prevPointer.x = pos.x;
+        prevPointer.y = pos.y;
+        velY = 0;
+        velX = 0;
+        canvas.style.cursor = 'grabbing';
+    }
+
+    function onPointerMove(e) {
+        if (!isDragging) return; // Do not follow mouse movement passively
+        const pos = getPointerPos(e);
+        const deltaX = pos.x - prevPointer.x;
+        const deltaY = pos.y - prevPointer.y;
+
+        velY = deltaX * 0.007;
+        velX = deltaY * 0.007;
+
+        targetRotY += velY;
+        targetRotX += velX;
+
+        targetRotX = Math.max(-0.35, Math.min(0.65, targetRotX));
+
+        prevPointer.x = pos.x;
+        prevPointer.y = pos.y;
+    }
+
+    function onPointerUp() {
+        if (isDragging) {
+            isDragging = false;
+            canvas.style.cursor = 'grab';
+        }
+    }
+
+    canvas.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('mousemove', onPointerMove);
+    window.addEventListener('mouseup', onPointerUp);
+
+    canvas.addEventListener('touchstart', onPointerDown, { passive: true });
+    window.addEventListener('touchmove', onPointerMove, { passive: true });
+    window.addEventListener('touchend', onPointerUp);
+    window.addEventListener('touchcancel', onPointerUp);
+
     // Animation Loop
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
 
     function animate() {
         requestAnimationFrame(animate);
@@ -447,34 +974,77 @@ function init3DDeveloperScene() {
 
         updateCodeScreen(timeMs);
 
-        masterGroup.rotation.y += (targetRotY - masterGroup.rotation.y) * 0.05;
-        masterGroup.rotation.x += (targetRotX - masterGroup.rotation.x) * 0.05;
+        // Friction decay
+        if (!isDragging) {
+            targetRotY += velY;
+            targetRotX += velX;
+            velY *= 0.92;
+            velX *= 0.92;
+            targetRotX = Math.max(-0.35, Math.min(0.65, targetRotX));
+        }
 
-        masterGroup.position.y = Math.sin(elapsedTime * 1.2) * 0.15;
+        currentRotY += (targetRotY - currentRotY) * 0.09;
+        currentRotX += (targetRotX - currentRotX) * 0.09;
 
-        floatingElements.forEach(item => {
-            item.mesh.rotation.x += item.rotSpeed.x;
-            item.mesh.rotation.y += item.rotSpeed.y;
-            item.mesh.rotation.z += item.rotSpeed.z;
-            item.mesh.position.y = item.initialY + Math.sin(elapsedTime * item.floatSpeed + item.offset) * 0.25;
+        masterGroup.rotation.y = currentRotY;
+        masterGroup.rotation.x = currentRotX;
+
+        // Floating Laptop Animation (Foreground)
+        const floatY = Math.sin(elapsedTime * 1.5) * 0.06;
+        laptopGroup.position.y = -1.05 + floatY;
+        shadowMesh.scale.set(1 + floatY * 0.25, 1 + floatY * 0.25, 1);
+
+        // Animate PRD Atom Orbital Rings & Electrons
+        ring1.rotation.z += 0.015;
+        ring2.rotation.z -= 0.012;
+        ring3.rotation.y += 0.014;
+
+        const eAngle1 = elapsedTime * 2.2;
+        electron1.position.set(
+            Math.cos(eAngle1) * ringRadius,
+            Math.sin(eAngle1) * ringRadius * Math.cos(Math.PI / 3),
+            Math.sin(eAngle1) * ringRadius * Math.sin(Math.PI / 3)
+        );
+
+        const eAngle2 = -elapsedTime * 2.5;
+        electron2.position.set(
+            Math.cos(eAngle2) * ringRadius * Math.cos(Math.PI / 3),
+            Math.sin(eAngle2) * ringRadius,
+            Math.cos(eAngle2) * ringRadius * Math.sin(Math.PI / 3)
+        );
+
+        const eAngle3 = elapsedTime * 1.8;
+        electron3.position.set(
+            Math.sin(eAngle3) * ringRadius * Math.sin(Math.PI / 4),
+            Math.cos(eAngle3) * ringRadius * Math.cos(Math.PI / 3),
+            Math.sin(eAngle3) * ringRadius
+        );
+
+        // Animate Mind Map Nodes Micro-float (Background)
+        mindMapNodes.forEach(item => {
+            item.mesh.position.y = item.baseY + Math.sin(elapsedTime * item.floatSpeed + item.offset) * 0.035;
         });
 
-        orbitRing1.rotation.z += 0.005;
-        orbitRing2.rotation.z -= 0.004;
-        particlesMesh.rotation.y = elapsedTime * 0.02;
+        // Animate Data Pulses along curved cables / tali
+        pulses.forEach(p => {
+            p.progress = (p.progress + p.speed) % 1.0;
+            const pt = p.curve.getPointAt(p.progress);
+            p.mesh.position.copy(pt);
+        });
 
         renderer.render(scene, camera);
     }
 
     animate();
 
-    // Resize Handler
+    // Responsive Canvas Resize
     window.addEventListener('resize', () => {
         width = container.clientWidth || 360;
         height = container.clientHeight || 420;
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
+        updateLayoutResponsive();
     });
 }
 

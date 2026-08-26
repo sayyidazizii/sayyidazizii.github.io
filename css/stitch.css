@@ -354,8 +354,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at center, #ffffff 0%, #f5f5f5 100%);
+  background: transparent;
   overflow: hidden;
+  user-select: none;
 }
 #developer3DCanvas {
   position: absolute;
@@ -365,6 +366,7 @@ body {
   height: 100%;
   outline: none;
   cursor: grab;
+  touch-action: none;
 }
 #developer3DCanvas:active {
   cursor: grabbing;
@@ -476,8 +478,25 @@ body {
   will-change: transform, opacity;
   transform: translateY(0);
   opacity: 1;
+  color: transparent !important;
+  -webkit-text-stroke: 1.8px #111111;
+  text-stroke: 1.8px #111111;
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
               opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .hero-rotating-word {
+    -webkit-text-stroke: 2.2px #111111;
+    text-stroke: 2.2px #111111;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-rotating-word {
+    -webkit-text-stroke: 2.8px #111111;
+    text-stroke: 2.8px #111111;
+  }
 }
 
 .hero-rotating-word.word-exit {
@@ -513,4 +532,66 @@ body {
     opacity: 1;
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   Resume / Quick CV Modal (Rock-solid Viewport Centering Everywhere)
+   ========================================================================== */
+#resumeModal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 999999 !important;
+  overflow: hidden !important;
+}
+
+#resumeModal.hidden {
+  display: none !important;
+}
+
+#resumeModal:not(.hidden) {
+  display: block !important;
+}
+
+.modal-backdrop-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  background-color: rgba(0, 0, 0, 0.78) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 100000 !important;
+  cursor: pointer;
+}
+
+.modal-card-box {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  width: calc(100vw - 32px) !important;
+  width: calc(100% - 32px) !important;
+  max-width: 440px !important;
+  max-height: 85vh !important;
+  max-height: 85dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box !important;
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  z-index: 100001 !important;
+  border: 1px solid #cacacb;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
 }
