@@ -262,6 +262,12 @@ body {
   box-shadow: 0 0 0 2px var(--color-canvas), 0 0 0 3.5px var(--color-ink);
 }
 
+/* Circular Header Brand Avatar */
+.avatar-header {
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+
 /* Product Card - 0px radius, flat, image on soft cloud, grayscale default */
 .product-card {
   background-color: var(--color-canvas);
