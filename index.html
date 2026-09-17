@@ -6,8 +6,8 @@
     <title>Sayyid Syafiq | Programmer &amp; Web Developer</title>
     <meta name="description" content="Portfolio of Sayyid Syafiq Abdul Aziz - Programmer & Web Developer specializing in PHP, Laravel, Flutter, and high-performance digital systems.">
 
-    <!-- Three.js CDN for 3D Developer Animation -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- 3D Developer Scene Bundle (David Heckhoff 3D Room & Character) -->
+    <script src="js/developer3d.bundle.js"></script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -184,57 +184,50 @@
         <!-- 4. Hero Campaign Tile with 3D Animated Developer Scene -->
         <section class="max-w-[1440px] mx-auto px-4 md:px-12 pt-8 pb-8 relative z-10">
             <div class="relative bg-soft-cloud border border-hairline overflow-hidden shadow-sm">
-                <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[560px] lg:min-h-[620px] items-center">
+                <!-- Mobile: Layered/Overlay (< lg: relative min-h-[560px]). Desktop: Side-by-side (lg:grid lg:grid-cols-12 min-h-[640px]) -->
+                <div class="relative min-h-[560px] xs:min-h-[600px] sm:min-h-[640px] lg:min-h-[640px] lg:grid lg:grid-cols-12 items-center">
                     
-                    <!-- Left Hero Copy -->
-                    <div class="lg:col-span-6 p-6 pb-0 sm:p-10 md:p-14 flex flex-col justify-between h-full z-10 order-1">
+                    <!-- 3D Visual Stage: Full-bleed background on Mobile (< lg: absolute inset-0), Right Column on Desktop (lg:static lg:col-span-6) -->
+                    <div class="absolute inset-0 w-full h-full lg:static lg:col-span-6 lg:h-full lg:min-h-[640px] bg-transparent flex items-center justify-center z-0">
+                        <div class="canvas-3d-container relative w-full h-full">
+                            <canvas id="developer3DCanvas"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Hero Copy: Top Layer overlapping 3D on Mobile (< lg: relative z-10), Left Column on Desktop (lg:col-span-6) -->
+                    <div class="relative z-10 w-full min-h-[560px] xs:min-h-[600px] sm:min-h-[640px] lg:min-h-[640px] p-6 sm:p-8 md:p-12 lg:p-14 flex flex-col justify-between lg:col-span-6 pointer-events-none lg:pointer-events-auto">
+                        <!-- Soft Atmospheric Readability Gradient behind Top Headline for Mobile (< lg) -->
+                        <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-soft-cloud/90 via-soft-cloud/50 to-transparent pointer-events-none lg:hidden -z-10"></div>
+
+                        <!-- Top Section: Campaign Headline -->
                         <div>
-                            
-                            <h1 class="font-display-campaign text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-ink leading-none tracking-tight mb-3 sm:mb-4">
+                            <h1 class="font-display-campaign text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl text-ink leading-none tracking-tight mb-2 sm:mb-4 drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
                                 CODE WITH<br>
                                 <span class="hero-rotator-wrapper">
                                     <span id="heroRotatingWord" class="hero-rotating-word" data-words='["PRECISION.", "PASSION.", "PERFORMANCE."]'>PRECISION.</span>
                                 </span>
                             </h1>
+                        </div>
 
-                            <p class="text-charcoal text-base sm:text-lg max-w-xl font-normal leading-relaxed mb-1 sm:mb-2 lg:mb-8">
+                        <!-- Bottom Section: Bio Paragraph & CTA Cluster (Over Carpet on Mobile, Natural Lower Section on Desktop) -->
+                        <div class="mt-auto pointer-events-auto max-w-xs xs:max-w-sm sm:max-w-md lg:max-w-xl">
+                            <p class="text-charcoal text-xs sm:text-sm md:text-base lg:text-lg font-normal leading-relaxed mb-3 sm:mb-4 lg:mb-6 drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
                                 I am <strong class="text-ink font-semibold">Sayyid Syafiq Abdul Aziz</strong>, a web developer building scalable architectures, intuitive interfaces, and high-impact digital solutions.
                             </p>
-                        </div>
 
-                        <!-- Desktop CTA Cluster (lg: and above) -->
-                        <div class="hidden lg:flex flex-wrap items-center gap-3">
-                            <a href="projects.html" class="btn-primary">
-                                <span>Explore Projects</span>
-                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                            </a>
-                            <a href="contact.html" class="btn-secondary">
-                                <span>Get in Touch</span>
-                            </a>
-                            <button onclick="openResumeModal()" class="btn-secondary">
-                                <span>Quick CV</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Right Visual Stage: 3D Animated Web Developer Scene (order-2 on mobile, snug under text) -->
-                    <div class="lg:col-span-6 relative h-full min-h-[340px] sm:min-h-[400px] lg:min-h-[640px] bg-transparent flex items-center justify-center overflow-hidden order-2 -mt-3 sm:-mt-2 lg:mt-0">
-                        <div class="canvas-3d-container">
-                            <canvas id="developer3DCanvas"></canvas>
-                            
-                        </div>
-                    </div>
-
-                    <!-- Mobile CTA Cluster (order-3 on mobile, below 3D scene) -->
-                    <div class="lg:hidden px-6 pb-8 pt-0 z-10 order-3 -mt-2">
-                        <div class="flex flex-wrap items-center gap-3">
-                            <a href="projects.html" class="btn-primary flex-1 text-center">
-                                <span>Explore Projects</span>
-                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                            </a>
-                            <a href="contact.html" class="btn-secondary flex-1 text-center">
-                                <span>Get in Touch</span>
-                            </a>
+                            <!-- CTA Cluster -->
+                            <div class="flex flex-row flex-wrap items-center gap-2.5 sm:gap-3">
+                                <a href="projects.html" class="btn-primary text-xs sm:text-sm py-2 sm:py-2.5 px-4 sm:px-5 text-center flex items-center justify-center gap-1.5 shadow-sm">
+                                    <span>Projects</span>
+                                    <span class="material-symbols-outlined text-xs sm:text-sm">arrow_forward</span>
+                                </a>
+                                <a href="contact.html" class="btn-secondary text-xs sm:text-sm py-2 sm:py-2.5 px-4 sm:px-5 text-center shadow-sm">
+                                    <span>Contact</span>
+                                </a>
+                                <button onclick="openResumeModal()" class="btn-secondary text-xs sm:text-sm py-2 sm:py-2.5 px-4 sm:px-5 text-center hidden md:inline-flex shadow-sm">
+                                    <span>Quick CV</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -317,34 +310,37 @@
             </div>
 
             <!-- 3-Column Product Cards Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 md:gap-8">
                 
                 <!-- Product Card 1: GerakVita -->
                 <div class="product-card group reveal-item">
-                    <div class="card-image-wrap border border-hairline-soft">
-                        <img src="assets/projects/gerakvita.jpg" alt="GerakVita Application" loading="lazy">
-                        <div class="absolute top-3 left-3">
-                            <span class="badge-promo">LIVE WEB APP</span>
+                    <a href="https://gerakvita.vercel.app" target="_blank" class="block">
+                        <div class="card-image-wrap border border-hairline-soft">
+                            <img src="assets/projects/gerakvita.jpg" alt="GerakVita Application" loading="lazy">
+                            <div class="absolute top-2 left-2 sm:top-3 sm:left-3">
+                                <span class="badge-promo text-[8px] sm:text-[10px] px-1.5 sm:px-2 py-0.5">LIVE</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pt-4 flex flex-col justify-between flex-grow">
+                    </a>
+                    <div class="pt-2.5 sm:pt-4 flex flex-col justify-between flex-grow">
                         <div>
-                            <!-- Swatch Dots -->
-                            <div class="flex items-center gap-1.5 mb-2">
+                            <!-- Swatch Dots (Visible on sm and up) -->
+                            <div class="hidden sm:flex items-center gap-1.5 mb-2">
                                 <span class="swatch-dot active bg-ink"></span>
                                 <span class="swatch-dot bg-mute"></span>
                                 <span class="swatch-dot bg-[#1151ff]"></span>
                             </div>
-                            <span class="text-xs text-mute font-medium uppercase">Web Application · Next.js / Tailwind</span>
-                            <h3 class="font-bold text-lg text-ink group-hover:text-charcoal transition-colors mt-0.5">GerakVita</h3>
-                            <p class="text-sm text-charcoal mt-1 line-clamp-2">Fitness tracking and workout management platform designed for deep-work athletes.</p>
+                            <span class="hidden sm:block text-xs text-mute font-medium uppercase mb-0.5">Web Application · Next.js</span>
+                            <a href="https://gerakvita.vercel.app" target="_blank">
+                                <h3 class="font-bold text-xs xs:text-sm sm:text-base md:text-lg text-ink group-hover:text-charcoal transition-colors truncate">GerakVita</h3>
+                            </a>
                         </div>
-                        <div class="pt-4 mt-2 flex items-center justify-between border-t border-hairline-soft">
-                            <span class="text-xs font-semibold text-success flex items-center gap-1">
+                        <div class="pt-2 sm:pt-4 mt-1.5 sm:mt-2 flex items-center justify-between border-t border-hairline-soft">
+                            <span class="text-xs font-semibold text-success hidden md:flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Active Deployment
                             </span>
-                            <a href="https://gerakvita.vercel.app" target="_blank" class="btn-primary text-xs py-2 px-4">
-                                Launch App ↗
+                            <a href="https://gerakvita.vercel.app" target="_blank" class="btn-primary text-[10px] sm:text-xs py-1 sm:py-2 px-2 sm:px-4 text-center w-full sm:w-auto">
+                                Launch ↗
                             </a>
                         </div>
                     </div>
@@ -352,26 +348,29 @@
 
                 <!-- Product Card 2: Dwita Binatu -->
                 <div class="product-card group reveal-item">
-                    <div class="card-image-wrap border border-hairline-soft">
-                        <img src="assets/projects/dwitabinatu.jpg" alt="Dwita Binatu Landing Page" loading="lazy">
-                        <div class="absolute top-3 left-3">
-                            <span class="badge-promo">COMMERCIAL</span>
+                    <a href="https://dwitabinatu.vercel.app/" target="_blank" class="block">
+                        <div class="card-image-wrap border border-hairline-soft">
+                            <img src="assets/projects/dwitabinatu.jpg" alt="Dwita Binatu Landing Page" loading="lazy">
+                            <div class="absolute top-2 left-2 sm:top-3 sm:left-3">
+                                <span class="badge-promo text-[8px] sm:text-[10px] px-1.5 sm:px-2 py-0.5">COMMERCIAL</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pt-4 flex flex-col justify-between flex-grow">
+                    </a>
+                    <div class="pt-2.5 sm:pt-4 flex flex-col justify-between flex-grow">
                         <div>
-                            <div class="flex items-center gap-1.5 mb-2">
+                            <div class="hidden sm:flex items-center gap-1.5 mb-2">
                                 <span class="swatch-dot active bg-ink"></span>
                                 <span class="swatch-dot bg-[#0a7281]"></span>
                             </div>
-                            <span class="text-xs text-mute font-medium uppercase">Business Landing Page · Modern Web</span>
-                            <h3 class="font-bold text-lg text-ink group-hover:text-charcoal transition-colors mt-0.5">Dwita Binatu</h3>
-                            <p class="text-sm text-charcoal mt-1 line-clamp-2">Premium commercial laundry service digital presence with service catalog and fast order flow.</p>
+                            <span class="hidden sm:block text-xs text-mute font-medium uppercase mb-0.5">Landing Page · Web</span>
+                            <a href="https://dwitabinatu.vercel.app/" target="_blank">
+                                <h3 class="font-bold text-xs xs:text-sm sm:text-base md:text-lg text-ink group-hover:text-charcoal transition-colors truncate">Dwita Binatu</h3>
+                            </a>
                         </div>
-                        <div class="pt-4 mt-2 flex items-center justify-between border-t border-hairline-soft">
-                            <span class="text-xs font-semibold text-charcoal">Commercial Release</span>
-                            <a href="https://dwitabinatu.vercel.app/" target="_blank" class="btn-primary text-xs py-2 px-4">
-                                Launch Site ↗
+                        <div class="pt-2 sm:pt-4 mt-1.5 sm:mt-2 flex items-center justify-between border-t border-hairline-soft">
+                            <span class="text-xs font-semibold text-charcoal hidden md:inline">Commercial Release</span>
+                            <a href="https://dwitabinatu.vercel.app/" target="_blank" class="btn-primary text-[10px] sm:text-xs py-1 sm:py-2 px-2 sm:px-4 text-center w-full sm:w-auto">
+                                Launch ↗
                             </a>
                         </div>
                     </div>
@@ -379,28 +378,31 @@
 
                 <!-- Product Card 3: IDXPulse -->
                 <div class="product-card group reveal-item">
-                    <div class="card-image-wrap border border-hairline-soft">
-                        <img src="assets/projects/idxpulse.jpg" alt="IDXPulse Stock Analytics" loading="lazy">
-                        <div class="absolute top-3 left-3">
-                            <span class="badge-promo">ANALYTICS</span>
+                    <a href="https://idxpulse-six.vercel.app/" target="_blank" class="block">
+                        <div class="card-image-wrap border border-hairline-soft">
+                            <img src="assets/projects/idxpulse.jpg" alt="IDXPulse Stock Analytics" loading="lazy">
+                            <div class="absolute top-2 left-2 sm:top-3 sm:left-3">
+                                <span class="badge-promo text-[8px] sm:text-[10px] px-1.5 sm:px-2 py-0.5">ANALYTICS</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pt-4 flex flex-col justify-between flex-grow">
+                    </a>
+                    <div class="pt-2.5 sm:pt-4 flex flex-col justify-between flex-grow">
                         <div>
-                            <div class="flex items-center gap-1.5 mb-2">
+                            <div class="hidden sm:flex items-center gap-1.5 mb-2">
                                 <span class="swatch-dot active bg-ink"></span>
                                 <span class="swatch-dot bg-[#d30005]"></span>
                             </div>
-                            <span class="text-xs text-mute font-medium uppercase">Market Analytics · Real-Time Dashboard</span>
-                            <h3 class="font-bold text-lg text-ink group-hover:text-charcoal transition-colors mt-0.5">IDXPulse</h3>
-                            <p class="text-sm text-charcoal mt-1 line-clamp-2">Stock market analytics platform providing real-time data visualization and performance metrics.</p>
+                            <span class="hidden sm:block text-xs text-mute font-medium uppercase mb-0.5">Market Analytics · Dashboard</span>
+                            <a href="https://idxpulse-six.vercel.app/" target="_blank">
+                                <h3 class="font-bold text-xs xs:text-sm sm:text-base md:text-lg text-ink group-hover:text-charcoal transition-colors truncate">IDXPulse</h3>
+                            </a>
                         </div>
-                        <div class="pt-4 mt-2 flex items-center justify-between border-t border-hairline-soft">
-                            <span class="text-xs font-semibold text-success flex items-center gap-1">
+                        <div class="pt-2 sm:pt-4 mt-1.5 sm:mt-2 flex items-center justify-between border-t border-hairline-soft">
+                            <span class="text-xs font-semibold text-success hidden md:flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Active Deployment
                             </span>
-                            <a href="https://idxpulse-six.vercel.app/" target="_blank" class="btn-primary text-xs py-2 px-4">
-                                Launch App ↗
+                            <a href="https://idxpulse-six.vercel.app/" target="_blank" class="btn-primary text-[10px] sm:text-xs py-1 sm:py-2 px-2 sm:px-4 text-center w-full sm:w-auto">
+                                Launch ↗
                             </a>
                         </div>
                     </div>

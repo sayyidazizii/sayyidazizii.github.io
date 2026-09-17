@@ -18,6 +18,7 @@ pnpm-debug.log*
 .env.production
 
 # macOS-specific files
+# Temporary screenshots
 .DS_Store
-
+image.png
 # package-lock.json

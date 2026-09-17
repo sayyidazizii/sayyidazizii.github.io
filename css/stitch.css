@@ -355,8 +355,20 @@ body {
   align-items: center;
   justify-content: center;
   background: transparent;
-  overflow: hidden;
   user-select: none;
+  /* Seamless edge blending - softly dissolves any outer boundary into web background */
+  -webkit-mask-image: radial-gradient(ellipse 96% 92% at 50% 50%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 92% at 50% 50%, #000 68%, transparent 100%);
+}
+@media (min-width: 640px) {
+  .canvas-3d-container {
+    min-height: 480px;
+  }
+}
+@media (min-width: 1024px) {
+  .canvas-3d-container {
+    min-height: 640px;
+  }
 }
 #developer3DCanvas {
   position: absolute;
@@ -366,7 +378,7 @@ body {
   height: 100%;
   outline: none;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
 }
 #developer3DCanvas:active {
   cursor: grabbing;
@@ -456,7 +468,12 @@ body {
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .canvas-3d-container {
-    min-height: 320px;
+    min-height: 300px;
+  }
+}
+@media (max-width: 480px) {
+  .canvas-3d-container {
+    min-height: 270px;
   }
 }
 
