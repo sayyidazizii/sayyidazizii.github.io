@@ -296,6 +296,49 @@ body {
   filter: grayscale(0%) contrast(100%) brightness(1);
 }
 
+/* Airbnb-Style Listing Card (conoth model card.png) */
+.airbnb-card {
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.airbnb-card:hover {
+  transform: translateY(-2px);
+}
+.airbnb-card .airbnb-img-box {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--color-soft-cloud);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.airbnb-card .airbnb-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: none !important;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.airbnb-card:hover .airbnb-img-box img {
+  transform: scale(1.05);
+}
+.airbnb-heart-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.airbnb-heart-btn svg {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+  transition: fill 0.2s ease, stroke 0.2s ease, transform 0.15s ease;
+}
+.airbnb-heart-btn.is-active svg {
+  fill: #f43f5e !important;
+  stroke: #f43f5e !important;
+}
+
 /* Accordion / Disclosure Rows */
 .disclosure-row {
   border-bottom: 1px solid var(--color-hairline);
