@@ -318,11 +318,12 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  filter: none !important;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: grayscale(100%) contrast(105%) brightness(0.95);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
 }
 .airbnb-card:hover .airbnb-img-box img {
   transform: scale(1.05);
+  filter: grayscale(0%) contrast(100%) brightness(1);
 }
 .airbnb-heart-btn {
   background: transparent;
