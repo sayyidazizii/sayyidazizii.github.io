@@ -234,15 +234,19 @@ function initParallaxScroll() {
     window.addEventListener('scroll', () => {
         if (!ticking) {
             window.requestAnimationFrame(() => {
-                const scrollY = window.pageYOffset;
+                const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+                const safeScrollY = Math.max(0, scrollY);
+                const isMobile = window.innerWidth < 768;
+
                 watermarks.forEach(wm => {
                     const speed = parseFloat(wm.getAttribute('data-speed') || '0.15');
                     const direction = wm.getAttribute('data-direction') || 'horizontal';
+                    const effectiveSpeed = isMobile ? speed * 0.5 : speed;
                     
                     if (direction === 'horizontal') {
-                        wm.style.transform = `translateX(${-scrollY * speed}px)`;
+                        wm.style.transform = `translateX(${-safeScrollY * effectiveSpeed}px)`;
                     } else {
-                        wm.style.transform = `translateY(${scrollY * speed}px)`;
+                        wm.style.transform = `translateY(${safeScrollY * effectiveSpeed}px)`;
                     }
                 });
                 ticking = false;

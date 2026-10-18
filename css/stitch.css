@@ -34,6 +34,9 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -44,6 +47,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  position: relative;
+}
+
+main {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Material Symbols configuration */
@@ -440,7 +454,7 @@ body {
 .parallax-watermark {
   position: absolute;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(80px, 15vw, 220px);
+  font-size: clamp(54px, 12vw, 220px);
   line-height: 0.85;
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(17, 17, 17, 0.07);
@@ -450,6 +464,13 @@ body {
   z-index: 0;
   will-change: transform;
   transition: transform 0.1s linear;
+}
+
+@media (max-width: 768px) {
+  .parallax-watermark {
+    font-size: clamp(40px, 10vw, 80px);
+    -webkit-text-stroke: 1px rgba(17, 17, 17, 0.05);
+  }
 }
 
 /* Scroll reveal helper */
