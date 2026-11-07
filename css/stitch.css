@@ -1,10 +1,11 @@
 /* ==========================================================================
-   Nike Design System - sayyidazizii.github.io
-   Based on DESIGN.md (Editorial Campaign & Neutral High-Contrast Commerce Chrome)
+   Tactile Monochrome Design System - sayyidazizii.github.io
+   Chunky "pressable" UI (solid offset shadows, 2px borders, rounded radii,
+   SN Pro type) on the original neutral black/white palette.
    Enhanced with 3D Canvas, Scroll Parallax & Rock-Solid Mobile Drawer
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=SN+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
 
 :root {
@@ -24,6 +25,18 @@
   --color-success-bright: #1eaa52;
   --color-info: #1151ff;
   --color-accent-teal: #0a7281;
+
+  /* Tactile system tokens (neutral) */
+  --color-ink-deep: #000000;
+  --color-ink-raised: #2a2a2c;
+  --color-hairline-deep: #b4b4b6;
+  --color-dawn: #f7f7f7;
+  --radius-button: 14px;
+  --radius-chip: 10px;
+  --radius-input: 12px;
+  --radius-card: 20px;
+  --press-depth: 4px;
+  --ease-press: cubic-bezier(.4, 0, .2, 1);
 }
 
 * {
@@ -42,7 +55,7 @@ html {
 body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'SN Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
@@ -69,9 +82,10 @@ main {
 
 /* Display Font (Towering Editorial Campaign) */
 .font-display-campaign {
-  font-family: 'Bebas Neue', sans-serif;
-  letter-spacing: 0.02em;
-  line-height: 0.92;
+  font-family: 'SN Pro', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
   text-transform: uppercase;
 }
 
@@ -99,92 +113,86 @@ main {
   background: var(--color-stone);
 }
 
-/* Tap collapse & Active Button Feedback */
+/* ==========================================================================
+   Tactile Press Mechanics
+   Every pressable element sits on a solid, blur-free "ledge" shadow.
+   Hover lifts it 1px; active pushes it down onto the ledge.
+   ========================================================================== */
 .btn-press {
-  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease;
+  transition: transform 0.12s var(--ease-press), box-shadow 0.12s var(--ease-press);
 }
 .btn-press:active {
-  transform: scale(0.96);
-  opacity: 0.85;
+  transform: translateY(var(--press-depth));
+  box-shadow: none !important;
 }
 
 /* Buttons */
-.btn-primary {
-  background-color: var(--color-ink);
-  color: var(--color-on-primary);
-  border-radius: 9999px;
-  padding: 12px 28px;
-  font-weight: 500;
+.btn-primary,
+.btn-secondary,
+.btn-outline-on-image {
+  border-radius: var(--radius-button);
+  padding: 12px 26px;
+  font-weight: 700;
   font-size: 15px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid var(--color-ink);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
   cursor: pointer;
   text-decoration: none;
+  user-select: none;
+  transition: transform 0.12s var(--ease-press), box-shadow 0.12s var(--ease-press),
+              background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-ink-raised);
+  color: var(--color-on-primary);
+  border-color: var(--color-ink);
+  box-shadow: 0 var(--press-depth) 0 0 var(--color-ink) !important;
 }
 .btn-primary:hover {
-  background-color: #2a2a2a;
+  background-color: #38383b;
   transform: translateY(-1px);
-}
-.btn-primary:active {
-  transform: scale(0.96);
-  opacity: 0.85;
+  box-shadow: 0 calc(var(--press-depth) + 1px) 0 0 var(--color-ink) !important;
 }
 
 .btn-secondary {
-  background-color: var(--color-soft-cloud);
+  background-color: var(--color-canvas);
   color: var(--color-ink);
-  border-radius: 9999px;
-  padding: 12px 28px;
-  font-weight: 500;
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid transparent;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-  text-decoration: none;
+  border-color: var(--color-hairline);
+  box-shadow: 0 var(--press-depth) 0 0 var(--color-hairline) !important;
 }
 .btn-secondary:hover {
-  background-color: #eaeaea;
+  background-color: var(--color-dawn);
   transform: translateY(-1px);
-}
-.btn-secondary:active {
-  transform: scale(0.96);
-  opacity: 0.85;
+  box-shadow: 0 calc(var(--press-depth) + 1px) 0 0 var(--color-hairline) !important;
 }
 
+/* White button on dark surfaces (CTA banner) */
 .btn-outline-on-image {
   background-color: var(--color-canvas);
   color: var(--color-ink);
-  border-radius: 9999px;
-  padding: 10px 24px;
-  font-weight: 500;
-  font-size: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  text-decoration: none;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  border-color: var(--color-canvas);
+  box-shadow: 0 var(--press-depth) 0 0 var(--color-stone) !important;
 }
 .btn-outline-on-image:hover {
-  background-color: var(--color-soft-cloud);
+  background-color: var(--color-dawn);
   transform: translateY(-1px);
+  box-shadow: 0 calc(var(--press-depth) + 1px) 0 0 var(--color-stone) !important;
 }
+
+.btn-primary:active,
+.btn-secondary:active,
 .btn-outline-on-image:active {
-  transform: scale(0.96);
+  transform: translateY(var(--press-depth));
+  box-shadow: 0 0 0 0 transparent !important;
+  opacity: 1;
 }
 
 .btn-icon-circular {
-  background-color: var(--color-soft-cloud);
+  background-color: var(--color-canvas);
   color: var(--color-ink);
   border-radius: 9999px;
   width: 40px;
@@ -192,69 +200,78 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--color-hairline);
+  border: 2px solid var(--color-hairline);
+  box-shadow: 0 3px 0 0 var(--color-hairline);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.12s var(--ease-press), box-shadow 0.12s var(--ease-press), background-color 0.15s ease;
 }
 .btn-icon-circular:hover {
-  background-color: #eaeaea;
+  background-color: var(--color-dawn);
 }
 .btn-icon-circular:active {
-  transform: scale(0.92);
+  transform: translateY(3px);
+  box-shadow: none;
 }
 
 /* Filter Chips */
 .filter-chip {
   background-color: var(--color-canvas);
   color: var(--color-ink);
-  border: 1px solid var(--color-hairline);
-  border-radius: 9999px;
-  padding: 8px 18px;
+  border: 2px solid var(--color-hairline);
+  border-radius: var(--radius-chip);
+  padding: 7px 16px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  box-shadow: 0 3px 0 0 var(--color-hairline);
+  transition: transform 0.12s var(--ease-press), box-shadow 0.12s var(--ease-press),
+              background-color 0.15s ease, border-color 0.15s ease;
 }
 .filter-chip:hover {
-  border-color: var(--color-ink);
+  background-color: var(--color-dawn);
+}
+.filter-chip:active {
+  transform: translateY(3px);
+  box-shadow: none;
 }
 .filter-chip.active {
-  background-color: var(--color-ink);
+  background-color: var(--color-ink-raised);
   color: var(--color-on-primary);
   border-color: var(--color-ink);
+  box-shadow: 0 3px 0 0 var(--color-ink);
 }
 
-/* Search Pill */
-.search-pill {
-  background-color: var(--color-soft-cloud);
+/* Search Pill (input.* beats @tailwindcss/forms [type=text] specificity) */
+input.search-pill {
+  background-color: var(--color-canvas);
   color: var(--color-ink);
-  border-radius: 9999px;
+  border-radius: var(--radius-input);
   padding: 8px 16px 8px 38px;
-  height: 40px;
+  height: 42px;
   font-size: 14px;
-  border: 1px solid transparent;
-  transition: all 0.2s ease;
+  font-weight: 500;
+  border: 2px solid var(--color-hairline);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   outline: none;
   width: 100%;
 }
-.search-pill:focus {
-  background-color: var(--color-canvas);
+input.search-pill:focus {
   border-color: var(--color-ink);
-  box-shadow: 0 0 0 4px rgba(245, 245, 245, 0.9);
+  box-shadow: 0 0 0 4px var(--color-hairline-soft);
 }
 
 /* Badges */
 .badge-promo {
-  background-color: var(--color-canvas);
+  background-color: var(--color-dawn);
   color: var(--color-ink);
-  border: 1px solid var(--color-hairline);
-  border-radius: 9999px;
-  padding: 4px 12px;
+  border: 2px solid var(--color-hairline-soft);
+  border-radius: 8px;
+  padding: 3px 10px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
@@ -453,7 +470,8 @@ main {
    ========================================================================== */
 .parallax-watermark {
   position: absolute;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'SN Pro', sans-serif;
+  font-weight: 900;
   font-size: clamp(54px, 12vw, 220px);
   line-height: 0.85;
   color: transparent;
@@ -555,10 +573,10 @@ main {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.08em;
-  padding-top: 0.04em;
-  margin-bottom: -0.08em;
-  line-height: 0.95;
+  padding-bottom: 0.12em;
+  padding-top: 0.06em;
+  margin-bottom: -0.12em;
+  line-height: 1.02;
 }
 
 .hero-rotating-word {
@@ -682,4 +700,190 @@ main {
   z-index: 100001 !important;
   border: 1px solid #cacacb;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   Tactile Layer for Tailwind-utility surfaces (shared across all pages)
+   Pages build cards with `border border-hairline` utilities; these rules
+   turn them into rounded, ledge-shadowed tactile surfaces site-wide.
+   ========================================================================== */
+
+/* Header: thicker base rule */
+header.sticky {
+  border-bottom-width: 2px !important;
+}
+
+/* Generic bordered surfaces inside main */
+main .border.border-hairline {
+  border-width: 2px;
+  border-radius: var(--radius-input);
+  box-shadow: 0 3px 0 0 var(--color-hairline);
+}
+
+/* Large padded cards / panels */
+main .border.border-hairline[class*=" p-5"],
+main .border.border-hairline[class*=" p-6"],
+main .border.border-hairline[class*=" p-8"],
+main .border.border-hairline[class^="p-"],
+main .border.border-hairline.overflow-hidden {
+  border-radius: var(--radius-card);
+  box-shadow: 0 var(--press-depth) 0 0 var(--color-hairline);
+}
+
+/* Interactive cards: lift and darken their ledge on hover */
+main .border.border-hairline.hover\:border-ink {
+  transition: transform 0.18s var(--ease-press), box-shadow 0.18s var(--ease-press),
+              border-color 0.18s ease, opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+main .border.border-hairline.hover\:border-ink:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 calc(var(--press-depth) + 3px) 0 0 var(--color-ink);
+}
+
+/* Inline tags (e.g. experience period labels) */
+main .border.border-hairline.inline-block {
+  border-radius: 8px;
+  box-shadow: 0 2px 0 0 var(--color-hairline);
+}
+
+/* Form fields: no ledge, focus ring instead */
+main input.border.border-hairline,
+main textarea.border.border-hairline,
+main select.border.border-hairline {
+  border-radius: var(--radius-input);
+  box-shadow: none;
+  background-color: var(--color-canvas);
+  font-weight: 500;
+}
+main input.border.border-hairline:focus,
+main textarea.border.border-hairline:focus,
+main select.border.border-hairline:focus {
+  box-shadow: 0 0 0 4px var(--color-hairline-soft);
+}
+
+/* Dark CTA banners */
+main .bg-ink {
+  border-radius: var(--radius-card);
+  box-shadow: 0 6px 0 0 var(--color-ink-deep);
+}
+
+/* Kinetic marquee: chunky rounded strip */
+.marquee-wrapper {
+  border-top-width: 2px;
+  border-bottom-width: 2px;
+}
+
+/* Stats / timeline rules a bit heavier */
+main .border-y.border-hairline,
+main .border-t.border-hairline,
+main .border-b.border-hairline {
+  border-color: var(--color-hairline-soft);
+}
+
+/* Project image wraps (projects page) */
+.product-card .card-image-wrap {
+  border-radius: var(--radius-card);
+  border-width: 2px !important;
+  border-color: var(--color-hairline) !important;
+  box-shadow: 0 var(--press-depth) 0 0 var(--color-hairline);
+  transition: box-shadow 0.18s var(--ease-press), transform 0.18s var(--ease-press);
+}
+.product-card:hover .card-image-wrap {
+  transform: translateY(-3px);
+  box-shadow: 0 calc(var(--press-depth) + 3px) 0 0 var(--color-ink);
+}
+
+/* Featured project cards (home) */
+.airbnb-card .airbnb-img-box {
+  border-width: 2px !important;
+  border-color: var(--color-hairline) !important;
+  box-shadow: 0 var(--press-depth) 0 0 var(--color-hairline);
+  transition: box-shadow 0.18s var(--ease-press), transform 0.18s var(--ease-press);
+}
+.airbnb-card:hover {
+  transform: none;
+}
+.airbnb-card:hover .airbnb-img-box {
+  transform: translateY(-3px);
+  box-shadow: 0 calc(var(--press-depth) + 3px) 0 0 var(--color-ink);
+}
+
+/* Disclosure rows: rounded hover plate */
+.disclosure-row {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--color-hairline-soft);
+  border-radius: 0;
+}
+.disclosure-row:hover {
+  background-color: var(--color-dawn);
+  padding-left: 12px;
+  padding-right: 12px;
+  border-radius: var(--radius-input);
+}
+
+/* Mobile nav: hamburger + quick-nav pills become pressable chips */
+#mobileMenuBtn {
+  border-width: 2px !important;
+  background-color: var(--color-canvas) !important;
+  box-shadow: 0 3px 0 0 var(--color-hairline);
+}
+#mobileMenuBtn:active {
+  transform: translateY(3px) !important;
+  box-shadow: none;
+}
+header .md\:hidden.overflow-x-auto {
+  padding-bottom: 12px !important;
+}
+header .md\:hidden.overflow-x-auto > a {
+  border-radius: var(--radius-chip) !important;
+  border: 2px solid var(--color-hairline);
+  background-color: var(--color-canvas) !important;
+  font-weight: 700;
+  box-shadow: 0 2px 0 0 var(--color-hairline) !important;
+}
+header .md\:hidden.overflow-x-auto > a.bg-ink {
+  background-color: var(--color-ink-raised) !important;
+  border-color: var(--color-ink);
+  box-shadow: 0 2px 0 0 var(--color-ink) !important;
+}
+#mobileMenuDropdown a.rounded {
+  border-radius: var(--radius-input);
+}
+
+/* Scroll-to-top: pressable */
+#scrollTopBtn {
+  background: var(--color-ink-raised);
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 4px 0 0 var(--color-ink);
+}
+#scrollTopBtn:hover {
+  transform: translateY(-2px);
+  background: #38383b;
+  box-shadow: 0 6px 0 0 var(--color-ink);
+}
+#scrollTopBtn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+/* Modal card */
+.modal-card-box {
+  border-radius: var(--radius-card);
+  border: 2px solid var(--color-hairline) !important;
+  box-shadow: 0 6px 0 0 var(--color-hairline), 0 25px 50px -12px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Rounded scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid var(--color-soft-cloud);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .btn-secondary, .btn-outline-on-image,
+  .filter-chip, .btn-icon-circular, #scrollTopBtn,
+  main .border.border-hairline.hover\:border-ink,
+  .airbnb-card .airbnb-img-box, .product-card .card-image-wrap {
+    transition: none !important;
+  }
 }
