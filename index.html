@@ -287,142 +287,91 @@
                 </div>
             </div>
 
-            <!-- 3-Column Product Cards Grid (Airbnb Model) -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-6 md:gap-8">
-                
+            <!-- 3-Column Project Cards Grid (same card as projects page) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-10">
+
                 <!-- 1. Pediocare -->
-                <div class="airbnb-card group reveal-item">
-                    <a href="https://pediocare.com" target="_blank" rel="noopener noreferrer" class="block airbnb-img-box aspect-[4/3] sm:aspect-square border border-hairline-soft/60">
-                        <img src="assets/projects/pediocare.jpg" alt="Pediocare Website" loading="lazy">
-                        <!-- Top-Left Pill Badge -->
-                        <div class="absolute top-2 left-2 sm:top-3 sm:left-3 z-10">
-                            <span class="inline-flex items-center px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-xs font-semibold bg-white/95 text-ink shadow-sm tracking-tight backdrop-blur-xs">
-                                Guest favorite
-                            </span>
+                <div class="product-card group reveal-item" data-category="landing">
+                    <div class="card-image-wrap border border-hairline-soft">
+                        <img src="assets/projects/pediocare.jpg" alt="Pediocare Medical Website" loading="lazy" style="object-position: top;">
+                        <div class="absolute top-3 left-3">
+                            <span class="badge-promo">PRODUCTION LIVE</span>
                         </div>
-                        <!-- Top-Right Heart Button -->
-                        <button type="button" class="airbnb-heart-btn absolute top-1.5 right-1.5 sm:top-3 sm:right-3 z-10 text-white hover:scale-110 active:scale-90 transition-transform focus:outline-none p-1 sm:p-1.5" aria-label="Favorite" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('is-active');">
-                            <svg class="w-4 h-4 sm:w-6 sm:h-6 stroke-white stroke-[2] fill-black/25 transition-colors" viewBox="0 0 24 24">
-                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                            </svg>
-                        </button>
-                    </a>
-                    <div class="pt-2 sm:pt-3 flex flex-col space-y-0.5">
-                        <div class="flex items-baseline justify-between gap-1 sm:gap-2">
-                            <a href="https://pediocare.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-xs xs:text-sm sm:text-base md:text-lg text-ink group-hover:text-charcoal transition-colors truncate">
-                                Pediocare
-                            </a>
-                            <div class="flex items-center gap-0.5 sm:gap-1 text-[10px] xs:text-xs sm:text-sm font-normal text-ink shrink-0">
-                                <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-current text-ink inline" viewBox="0 0 24 24">
-                                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                                </svg>
-                                <span>5.0</span>
+                    </div>
+                    <div class="pt-4 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center gap-1.5 mb-2">
+                                <span class="swatch-dot active bg-ink"></span>
+                                <span class="swatch-dot bg-[#1151ff]"></span>
+                                <span class="swatch-dot bg-[#0a7281]"></span>
                             </div>
+                            <span class="text-xs text-mute font-medium uppercase">Healthcare Platform · Prosthetics &amp; Orthotics</span>
+                            <h3 class="font-bold text-xl text-ink group-hover:text-charcoal transition-colors mt-0.5">Pediocare</h3>
+                            <p class="project-desc text-sm text-charcoal mt-1.5 leading-relaxed">Official digital platform for Sleman's specialized orthotic &amp; prosthetic medical clinic, highlighting clinical services, patient pathways, and consultation flows.</p>
                         </div>
-                        <p class="text-[9px] xs:text-xs sm:text-sm text-neutral-500 truncate">
-                            Pusat Ortotik &amp; Prostetik · Sleman
-                        </p>
-                        <p class="hidden sm:block text-xs sm:text-sm text-neutral-500 truncate">
-                            Healthcare Web Platform · Production
-                        </p>
-                        <div class="pt-0.5 sm:pt-1 flex items-center justify-between gap-1">
-                            <a href="https://pediocare.com" target="_blank" rel="noopener noreferrer" class="text-[9px] xs:text-xs sm:text-sm font-semibold text-ink hover:underline truncate">
-                                pediocare.com <span class="font-normal text-neutral-500 hidden md:inline">· Live</span>
-                            </a>
-                            <a href="https://pediocare.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[9px] xs:text-xs sm:text-xs font-semibold text-ink group-hover:translate-x-0.5 transition-transform shrink-0">
-                                Launch ↗
+                        <div class="pt-4 mt-4 flex items-center justify-between border-t border-hairline-soft">
+                            <span class="text-xs font-semibold text-success flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-success"></span> Production Live
+                            </span>
+                            <a href="https://pediocare.com" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs py-2 px-4">
+                                Launch Site ↗
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <!-- 2. MyManga -->
-                <div class="airbnb-card group reveal-item">
-                    <a href="https://www.sayyidazizii.web.id/mymanga/" target="_blank" rel="noopener noreferrer" class="block airbnb-img-box aspect-[4/3] sm:aspect-square border border-hairline-soft/60">
-                        <img src="assets/projects/mymanga.jpg" alt="MyManga Website" loading="lazy">
-                        <!-- Top-Left Pill Badge -->
-                        <div class="absolute top-2 left-2 sm:top-3 sm:left-3 z-10">
-                            <span class="inline-flex items-center px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-xs font-semibold bg-white/95 text-ink shadow-sm tracking-tight backdrop-blur-xs">
-                                Guest favorite
-                            </span>
+                <div class="product-card group reveal-item" data-category="app">
+                    <div class="card-image-wrap border border-hairline-soft">
+                        <img src="assets/projects/mymanga.jpg" alt="MyManga Manga Reader" loading="lazy" style="object-position: top;">
+                        <div class="absolute top-3 left-3">
+                            <span class="badge-promo">LIVE WEB APP</span>
                         </div>
-                        <!-- Top-Right Heart Button -->
-                        <button type="button" class="airbnb-heart-btn absolute top-1.5 right-1.5 sm:top-3 sm:right-3 z-10 text-white hover:scale-110 active:scale-90 transition-transform focus:outline-none p-1 sm:p-1.5" aria-label="Favorite" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('is-active');">
-                            <svg class="w-4 h-4 sm:w-6 sm:h-6 stroke-white stroke-[2] fill-black/25 transition-colors" viewBox="0 0 24 24">
-                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                            </svg>
-                        </button>
-                    </a>
-                    <div class="pt-2 sm:pt-3 flex flex-col space-y-0.5">
-                        <div class="flex items-baseline justify-between gap-1 sm:gap-2">
-                            <a href="https://www.sayyidazizii.web.id/mymanga/" target="_blank" rel="noopener noreferrer" class="font-semibold text-xs xs:text-sm sm:text-base md:text-lg text-ink group-hover:text-charcoal transition-colors truncate">
-                                MyManga
-                            </a>
-                            <div class="flex items-center gap-0.5 sm:gap-1 text-[10px] xs:text-xs sm:text-sm font-normal text-ink shrink-0">
-                                <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-current text-ink inline" viewBox="0 0 24 24">
-                                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                                </svg>
-                                <span>4.9</span>
+                    </div>
+                    <div class="pt-4 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center gap-1.5 mb-2">
+                                <span class="swatch-dot active bg-ink"></span>
+                                <span class="swatch-dot bg-mute"></span>
+                                <span class="swatch-dot bg-[#f38020]"></span>
                             </div>
+                            <span class="text-xs text-mute font-medium uppercase">Manga Reader PWA · Vanilla JS / Cloudflare Worker</span>
+                            <h3 class="font-bold text-xl text-ink group-hover:text-charcoal transition-colors mt-0.5">MyManga</h3>
+                            <p class="project-desc text-sm text-charcoal mt-1.5 leading-relaxed">Free manga reading site powered by the MangaDex API through a Cloudflare Worker proxy, with genre browsing, smart search, a vertical data-saver reader, bookmarks, reading history, and light/dark themes.</p>
                         </div>
-                        <p class="text-[9px] xs:text-xs sm:text-sm text-neutral-500 truncate">
-                            Manga Reader · Bahasa Indonesia &amp; English
-                        </p>
-                        <p class="hidden sm:block text-xs sm:text-sm text-neutral-500 truncate">
-                            Vanilla JS PWA · Cloudflare Worker
-                        </p>
-                        <div class="pt-0.5 sm:pt-1 flex items-center justify-between gap-1">
-                            <a href="https://www.sayyidazizii.web.id/mymanga/" target="_blank" rel="noopener noreferrer" class="text-[9px] xs:text-xs sm:text-sm font-semibold text-ink hover:underline truncate">
-                                sayyidazizii.web.id/mymanga <span class="font-normal text-neutral-500 hidden md:inline">· Live</span>
-                            </a>
-                            <a href="https://www.sayyidazizii.web.id/mymanga/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[9px] xs:text-xs sm:text-xs font-semibold text-ink group-hover:translate-x-0.5 transition-transform shrink-0">
-                                Launch ↗
+                        <div class="pt-4 mt-4 flex items-center justify-between border-t border-hairline-soft">
+                            <span class="text-xs font-semibold text-success flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-success"></span> Production Live
+                            </span>
+                            <a href="https://www.sayyidazizii.web.id/mymanga/" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs py-2 px-4">
+                                Launch App ↗
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <!-- 3. Dwita Binatu -->
-                <div class="airbnb-card group reveal-item">
-                    <a href="https://dwitabinatu.vercel.app/" target="_blank" rel="noopener noreferrer" class="block airbnb-img-box aspect-[4/3] sm:aspect-square border border-hairline-soft/60">
-                        <img src="assets/projects/dwitabinatu.jpg" alt="Dwita Binatu Website" loading="lazy">
-                        <!-- Top-Left Pill Badge -->
-                        <div class="absolute top-2 left-2 sm:top-3 sm:left-3 z-10">
-                            <span class="inline-flex items-center px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[8px] sm:text-xs font-semibold bg-white/95 text-ink shadow-sm tracking-tight backdrop-blur-xs">
-                                Guest favorite
-                            </span>
+                <div class="product-card group reveal-item" data-category="landing">
+                    <div class="card-image-wrap border border-hairline-soft">
+                        <img src="assets/projects/dwitabinatu.jpg" alt="Dwita Binatu Landing Page" loading="lazy">
+                        <div class="absolute top-3 left-3">
+                            <span class="badge-promo">COMMERCIAL</span>
                         </div>
-                        <!-- Top-Right Heart Button -->
-                        <button type="button" class="airbnb-heart-btn absolute top-1.5 right-1.5 sm:top-3 sm:right-3 z-10 text-white hover:scale-110 active:scale-90 transition-transform focus:outline-none p-1 sm:p-1.5" aria-label="Favorite" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('is-active');">
-                            <svg class="w-4 h-4 sm:w-6 sm:h-6 stroke-white stroke-[2] fill-black/25 transition-colors" viewBox="0 0 24 24">
-                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                            </svg>
-                        </button>
-                    </a>
-                    <div class="pt-2 sm:pt-3 flex flex-col space-y-0.5">
-                        <div class="flex items-baseline justify-between gap-1 sm:gap-2">
-                            <a href="https://dwitabinatu.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-xs xs:text-sm sm:text-base md:text-lg text-ink group-hover:text-charcoal transition-colors truncate">
-                                Dwita Binatu
-                            </a>
-                            <div class="flex items-center gap-0.5 sm:gap-1 text-[10px] xs:text-xs sm:text-sm font-normal text-ink shrink-0">
-                                <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-current text-ink inline" viewBox="0 0 24 24">
-                                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                                </svg>
-                                <span>4.9</span>
+                    </div>
+                    <div class="pt-4 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center gap-1.5 mb-2">
+                                <span class="swatch-dot active bg-ink"></span>
+                                <span class="swatch-dot bg-[#0a7281]"></span>
                             </div>
+                            <span class="text-xs text-mute font-medium uppercase">Business Landing Page · Modern Web</span>
+                            <h3 class="font-bold text-xl text-ink group-hover:text-charcoal transition-colors mt-0.5">Dwita Binatu</h3>
+                            <p class="project-desc text-sm text-charcoal mt-1.5 leading-relaxed">Official commercial website for premium laundry service featuring service pricing matrix, interactive order flow, and responsive contact integration.</p>
                         </div>
-                        <p class="text-[9px] xs:text-xs sm:text-sm text-neutral-500 truncate">
-                            Premium Laundry &amp; Dry Clean · Surakarta
-                        </p>
-                        <p class="hidden sm:block text-xs sm:text-sm text-neutral-500 truncate">
-                            Commercial Business · Landing Page
-                        </p>
-                        <div class="pt-0.5 sm:pt-1 flex items-center justify-between gap-1">
-                            <a href="https://dwitabinatu.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-[9px] xs:text-xs sm:text-sm font-semibold text-ink hover:underline truncate">
-                                dwitabinatu.vercel.app <span class="font-normal text-neutral-500 hidden md:inline">· Live</span>
-                            </a>
-                            <a href="https://dwitabinatu.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[9px] xs:text-xs sm:text-xs font-semibold text-ink group-hover:translate-x-0.5 transition-transform shrink-0">
-                                Launch ↗
+                        <div class="pt-4 mt-4 flex items-center justify-between border-t border-hairline-soft">
+                            <span class="text-xs font-semibold text-charcoal">Commercial Release</span>
+                            <a href="https://dwitabinatu.vercel.app/" target="_blank" class="btn-primary text-xs py-2 px-4">
+                                Launch Site ↗
                             </a>
                         </div>
                     </div>
