@@ -887,3 +887,91 @@ header .md\:hidden.overflow-x-auto > a.bg-ink {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Simple Experience Timeline
+   ========================================================================== */
+.exp-timeline {
+  list-style: none;
+  position: relative;
+  border-left: 2px solid var(--color-hairline);
+  margin-left: 6px;
+}
+.exp-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 0 0 44px 28px;
+}
+.exp-item:last-child {
+  padding-bottom: 0;
+}
+.exp-item::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-canvas);
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 2px 0 0 var(--color-ink);
+}
+.exp-item:first-child::before {
+  background: var(--color-ink);
+}
+.exp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 13px;
+}
+.exp-date {
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.exp-place {
+  color: var(--color-mute);
+}
+.exp-company {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+.exp-role {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-top: 2px;
+}
+.exp-points {
+  list-style: disc;
+  padding-left: 18px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-charcoal);
+}
+.exp-points li + li {
+  margin-top: 4px;
+}
+.exp-stack {
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-mute);
+}
+@media (min-width: 768px) {
+  .exp-item {
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    padding-left: 36px;
+  }
+  .exp-meta {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
