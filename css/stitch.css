@@ -829,6 +829,25 @@ main .border-b.border-hairline {
   box-shadow: 0 calc(var(--press-depth) + 3px) 0 0 var(--color-ink);
 }
 
+/* Keep both screenshot links usable in the narrow home cards. */
+@media (max-width: 767px) {
+  .featured-projects .card-image-wrap {
+    border-radius: 12px;
+  }
+  .featured-projects .preview-desktop {
+    top: 12%;
+  }
+  .featured-projects .preview-mobile {
+    width: 30%;
+  }
+  .featured-projects .preview-mobile img {
+    border-radius: 6px;
+  }
+  .featured-projects .project-preview a span {
+    display: none;
+  }
+}
+
 /* Featured project cards (home) */
 .airbnb-card .airbnb-img-box {
   border-width: 2px !important;

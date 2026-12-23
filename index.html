@@ -287,33 +287,33 @@
                 </div>
             </div>
 
-            <!-- 3-Column Project Cards Grid (same card as projects page) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-10">
+            <!-- Featured projects stay in one row at every screen width. -->
+            <div class="featured-projects grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 lg:gap-10">
 
                 <!-- 1. Pediocare -->
                 <div class="product-card group reveal-item" data-category="landing">
                     <div class="card-image-wrap border border-hairline-soft">
                         <img src="assets/projects/pediocare.jpg" alt="Pediocare Medical Website" loading="lazy" style="object-position: top;">
-                        <div class="absolute top-3 left-3">
+                        <div class="hidden md:block absolute top-3 left-3">
                             <span class="badge-promo">PRODUCTION LIVE</span>
                         </div>
                     </div>
-                    <div class="pt-4 flex flex-col justify-between flex-grow">
-                        <div>
-                            <div class="flex items-center gap-1.5 mb-2">
+                    <div class="pt-3 md:pt-4 flex flex-col justify-between flex-grow">
+                        <div class="flex flex-col md:block">
+                            <div class="hidden md:flex items-center gap-1.5 mb-2">
                                 <span class="swatch-dot active bg-ink"></span>
                                 <span class="swatch-dot bg-[#1151ff]"></span>
                                 <span class="swatch-dot bg-[#0a7281]"></span>
                             </div>
-                            <span class="text-xs text-mute font-medium uppercase">Healthcare Platform · Prosthetics &amp; Orthotics</span>
-                            <h3 class="font-bold text-xl text-ink group-hover:text-charcoal transition-colors mt-0.5">Pediocare</h3>
-                            <p class="project-desc text-sm text-charcoal mt-1.5 leading-relaxed">Official digital platform for Sleman's specialized orthotic &amp; prosthetic medical clinic, highlighting clinical services, patient pathways, and consultation flows.</p>
+                            <span class="text-xs text-mute font-medium md:uppercase">Healthcare Platform<span class="hidden md:inline"> · Prosthetics &amp; Orthotics</span></span>
+                            <h3 class="order-first font-bold text-base md:text-xl text-ink group-hover:text-charcoal transition-colors mt-0.5">Pediocare</h3>
+                            <p class="project-desc hidden md:block text-sm text-charcoal mt-1.5 leading-relaxed">Official digital platform for Sleman's specialized orthotic &amp; prosthetic medical clinic, highlighting clinical services, patient pathways, and consultation flows.</p>
                         </div>
-                        <div class="pt-4 mt-4 flex items-center justify-between border-t border-hairline-soft">
-                            <span class="text-xs font-semibold text-success flex items-center gap-1">
+                        <div class="pt-2 mt-2 md:pt-4 md:mt-4 flex flex-col gap-2 lg:flex-row items-center justify-between border-t border-hairline-soft">
+                            <span class="text-[11px] sm:text-xs font-semibold text-success flex items-center gap-1">
                                 <span class="w-2 h-2 rounded-full bg-success"></span> Production Live
                             </span>
-                            <a href="https://pediocare.com" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs py-2 px-4">
+                            <a href="https://pediocare.com" target="_blank" rel="noopener noreferrer" class="btn-primary w-full lg:w-auto text-xs py-2 px-1 lg:px-4">
                                 Launch Site ↗
                             </a>
                         </div>
@@ -331,26 +331,26 @@
                             <img src="assets/projects/golap-mobile.webp" width="720" height="1560" alt="GoLap Android home screen with date and time selection, nearby venues and hourly rates" loading="lazy" decoding="async">
                             <span>Mobile ↗</span>
                         </a>
-                        <div class="absolute top-3 left-3">
+                        <div class="hidden md:block absolute top-3 left-3">
                             <span class="badge-promo">WEB &amp; ANDROID</span>
                         </div>
                     </div>
-                    <div class="pt-4 flex flex-col justify-between flex-grow">
-                        <div>
-                            <div class="flex items-center gap-1.5 mb-2">
+                    <div class="pt-3 md:pt-4 flex flex-col justify-between flex-grow">
+                        <div class="flex flex-col md:block">
+                            <div class="hidden md:flex items-center gap-1.5 mb-2">
                                 <span class="swatch-dot active bg-ink"></span>
                                 <span class="swatch-dot bg-[#0d8140]"></span>
                                 <span class="swatch-dot bg-[#fc9128]"></span>
                             </div>
-                            <span class="text-xs text-mute font-medium uppercase">Sports Venue Booking · JavaScript / Capacitor</span>
-                            <h3 class="font-bold text-xl text-ink group-hover:text-charcoal transition-colors mt-0.5">GoLap</h3>
-                            <p class="project-desc text-sm text-charcoal mt-1.5 leading-relaxed">Players can compare hourly rates for padel, futsal, and mini soccer, book a time slot, and check in with a QR ticket. Venue owners can manage schedules and refunds.</p>
+                            <span class="text-xs text-mute font-medium md:uppercase">Sports Venue Booking<span class="hidden md:inline"> · JavaScript / Capacitor</span></span>
+                            <h3 class="order-first font-bold text-base md:text-xl text-ink group-hover:text-charcoal transition-colors mt-0.5">GoLap</h3>
+                            <p class="project-desc hidden md:block text-sm text-charcoal mt-1.5 leading-relaxed">Players can compare hourly rates for padel, futsal, and mini soccer, book a time slot, and check in with a QR ticket. Venue owners can manage schedules and refunds.</p>
                         </div>
-                        <div class="pt-4 mt-4 flex items-center justify-between border-t border-hairline-soft">
-                            <span class="text-xs font-semibold text-success flex items-center gap-1">
+                        <div class="pt-2 mt-2 md:pt-4 md:mt-4 flex flex-col gap-2 lg:flex-row items-center justify-between border-t border-hairline-soft">
+                            <span class="text-[11px] sm:text-xs font-semibold text-success flex items-center gap-1">
                                 <span class="w-2 h-2 rounded-full bg-success"></span> Prototype
                             </span>
-                            <a href="https://www.sayyidazizii.web.id/system-booking/" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs py-2 px-4">
+                            <a href="https://www.sayyidazizii.web.id/system-booking/" target="_blank" rel="noopener noreferrer" class="btn-primary w-full lg:w-auto text-xs py-2 px-1 lg:px-4">
                                 Try Demo ↗
                             </a>
                         </div>
@@ -368,26 +368,26 @@
                             <img src="assets/projects/budgettin-mobile.webp" width="780" height="1688" alt="Budgettin mobile dashboard with quick actions and bottom navigation in dark mode" loading="lazy" decoding="async">
                             <span>Mobile ↗</span>
                         </a>
-                        <div class="absolute top-3 left-3">
+                        <div class="hidden md:block absolute top-3 left-3">
                             <span class="badge-promo">LIVE WEB APP</span>
                         </div>
                     </div>
-                    <div class="pt-4 flex flex-col justify-between flex-grow">
-                        <div>
-                            <div class="flex items-center gap-1.5 mb-2">
+                    <div class="pt-3 md:pt-4 flex flex-col justify-between flex-grow">
+                        <div class="flex flex-col md:block">
+                            <div class="hidden md:flex items-center gap-1.5 mb-2">
                                 <span class="swatch-dot active bg-ink"></span>
                                 <span class="swatch-dot bg-[#315cf4]"></span>
                                 <span class="swatch-dot bg-[#101623]"></span>
                             </div>
-                            <span class="text-xs text-mute font-medium uppercase">Personal Finance · React / TypeScript</span>
-                            <h3 class="font-bold text-xl text-ink group-hover:text-charcoal transition-colors mt-0.5">Budgettin</h3>
-                            <p class="project-desc text-sm text-charcoal mt-1.5 leading-relaxed">A personal finance app for tracking expenses across wallets, setting daily spending limits, and following savings goals. Add it to the iPhone Home Screen to log a purchase on the go.</p>
+                            <span class="text-xs text-mute font-medium md:uppercase">Personal Finance<span class="hidden md:inline"> · React / TypeScript</span></span>
+                            <h3 class="order-first font-bold text-base md:text-xl text-ink group-hover:text-charcoal transition-colors mt-0.5">Budgettin</h3>
+                            <p class="project-desc hidden md:block text-sm text-charcoal mt-1.5 leading-relaxed">A personal finance app for tracking expenses across wallets, setting daily spending limits, and following savings goals. Add it to the iPhone Home Screen to log a purchase on the go.</p>
                         </div>
-                        <div class="pt-4 mt-4 flex items-center justify-between border-t border-hairline-soft">
-                            <span class="text-xs font-semibold text-success flex items-center gap-1">
+                        <div class="pt-2 mt-2 md:pt-4 md:mt-4 flex flex-col gap-2 lg:flex-row items-center justify-between border-t border-hairline-soft">
+                            <span class="text-[11px] sm:text-xs font-semibold text-success flex items-center gap-1">
                                 <span class="w-2 h-2 rounded-full bg-success"></span> Production Live
                             </span>
-                            <a href="https://budgettin.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs py-2 px-4">
+                            <a href="https://budgettin.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary w-full lg:w-auto text-xs py-2 px-1 lg:px-4">
                                 Launch App ↗
                             </a>
                         </div>
