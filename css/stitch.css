@@ -327,35 +327,38 @@ input.search-pill:focus {
   filter: grayscale(0%) contrast(100%) brightness(1);
 }
 
-/* Both dashboard views open at their original screenshot size. */
-.budgettin-preview {
+/* Desktop and mobile previews link to the full-size screenshots. */
+.project-preview {
   background: linear-gradient(145deg, #f2f5fa 10%, #dde6f8 65%, #eaeff6);
 }
-.budgettin-preview a {
+#golap .project-preview {
+  background: linear-gradient(145deg, #f4faf5 10%, #d8f0e1 65%, #e9f6ee);
+}
+.project-preview a {
   position: absolute;
   display: block;
   color: var(--color-ink);
   font-size: 12px;
   font-weight: 700;
 }
-.budgettin-preview a:hover span, .budgettin-preview a:focus-visible span {
+.project-preview a:hover span, .project-preview a:focus-visible span {
   text-decoration: underline;
 }
-.budgettin-desktop { top: 17%; left: 4.5%; width: 89%; }
-.budgettin-mobile { bottom: 4%; right: 4.5%; width: 26.5%; text-align: center; }
-.budgettin-preview img {
+.preview-desktop { top: max(44px, 17%); left: 4.5%; width: 89%; }
+.preview-mobile { bottom: 4%; right: 4.5%; width: 26.5%; text-align: center; }
+.project-preview img {
   display: block;
   margin-bottom: 5px;
   border: 1px solid #acb9cd;
   border-radius: 5px;
   box-shadow: 0 6px 16px #1c325528;
 }
-.product-card .card-image-wrap.budgettin-preview img {
+.product-card .card-image-wrap.project-preview img {
   height: auto;
   transform: none;
   filter: none;
 }
-.budgettin-mobile img {
+.preview-mobile img {
   border: 2px solid #162031;
   border-radius: 11px;
 }
