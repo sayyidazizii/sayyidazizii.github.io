@@ -41,10 +41,6 @@ window.openResumeModal = function() {
                 
                 <div class="space-y-2 text-xs sm:text-sm text-charcoal border-t border-hairline pt-3 mb-4">
                     <div class="flex justify-between items-start py-1 border-b border-hairline-soft gap-2">
-                        <span class="text-mute shrink-0 font-medium">Location</span>
-                        <span class="font-semibold text-ink text-right break-words min-w-0">Surakarta, Indonesia</span>
-                    </div>
-                    <div class="flex justify-between items-start py-1 border-b border-hairline-soft gap-2">
                         <span class="text-mute shrink-0 font-medium">Core Stack</span>
                         <span class="font-semibold text-ink text-right break-words min-w-0">PHP 8, Laravel, Next.js, SQL</span>
                     </div>
@@ -58,14 +54,9 @@ window.openResumeModal = function() {
                     </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <a href="mailto:sayyidsyafiq234@gmail.com?subject=Request%20CV%20Sayyid%20Syafiq" class="btn-primary w-full text-center py-2.5 text-xs sm:text-sm font-semibold">
-                        Request Full CV (PDF)
-                    </a>
-                    <a href="https://linkedin.com/in/sayyidazizii" target="_blank" class="btn-secondary w-full text-center py-2.5 text-xs sm:text-sm font-semibold">
-                        View LinkedIn
-                    </a>
-                </div>
+                <a href="https://linkedin.com/in/sayyidazizii" target="_blank" rel="noopener noreferrer" class="btn-primary w-full text-center py-2.5 text-xs sm:text-sm font-semibold">
+                    Request CV via LinkedIn
+                </a>
             </div>
         </div>`;
         document.body.insertAdjacentHTML('beforeend', modalHTML);
